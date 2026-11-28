@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 118540c97ed517743adf92e9ba9148b5, type: 3}
   m_Name: WatercolorURPRenderFeature
   m_EditorClassIdentifier: Assembly-CSharp::WatercolorURPRenderFeature
-  m_Active: 1
+  m_Active: 0
   settings:
     computeShader: {fileID: 7200000, guid: b73eb27fe1fce234bb08cdfaf4a2d111, type: 3}
     postprocessMaterial: {fileID: 2100000, guid: da3ea65431037f74c960befe3ce483d4, type: 2}
