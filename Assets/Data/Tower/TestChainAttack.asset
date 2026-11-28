@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChainAttack
   projectilePrefab: {fileID: -2988088347032639889, guid: 489838d51a7a5a747af0e2a8f2e356bf, type: 3}
   projectileSpeed: 12
-  maxJumps: 3
-  jumpRadius: 5
+  maxJumps: 4
+  jumpRadius: 3
   falloff: 0.8
-  jumpSpeed: 40
+  jumpSpeed: 25

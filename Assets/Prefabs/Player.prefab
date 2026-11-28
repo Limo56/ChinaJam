@@ -14,9 +14,10 @@ GameObject:
   - component: {fileID: 469078104941930363}
   - component: {fileID: 8129512541733122434}
   - component: {fileID: 4397077317173491617}
+  - component: {fileID: 2455676488635594011}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -158,8 +159,25 @@ MonoBehaviour:
   jumpHeight: 1.5
   gravity: -20
   cameraTransform: {fileID: 783934215190347142}
-  mouseSensitivity: 2
+  mouseSensitivity: 1.5
   maxLookAngle: 80
+  lookSmoothTime: 0.03
+--- !u!114 &2455676488635594011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3208833622571110755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ceabd7bfdfc7424a8d012cfcf6cc63c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerModeController
+  player: {fileID: 7928539267845578772}
+  controller: {fileID: 8129512541733122434}
+  gameplayScripts: []
+  fieldSpot: {fileID: 0}
 --- !u!1 &3413393608530859121
 GameObject:
   m_ObjectHideFlags: 0

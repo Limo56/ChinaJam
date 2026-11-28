@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33564a80539b9ac46bd75f5b53e03746, type: 3}
   m_Name: TestTower
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
-  range: 15
+  range: 12
   fireRate: 1
   damage: 10
   targeting: 0
@@ -20,4 +20,4 @@ MonoBehaviour:
   onHitEffects: []
   boostedEssence: {fileID: 11400000, guid: 87980563846c82041a507704196ab9d4, type: 2}
   lootChanceMultiplier: 5
-  upgradeSlots: 2
+  upgradeSlots: 99

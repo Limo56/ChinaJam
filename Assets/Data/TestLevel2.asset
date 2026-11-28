@@ -10,24 +10,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 0}
-  m_Name: TestLevel
+  m_Name: TestLevel2
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   rounds:
   - waves:
     - spawners:
       - spawnerID: spawner_1
         wave: {fileID: 11400000, guid: 24c2080b2519afb4f843c610ff3e0631, type: 2}
-      - spawnerID: spawner_2
-        wave: {fileID: 11400000, guid: 24c2080b2519afb4f843c610ff3e0631, type: 2}
+      delayAfter: 4
     - spawners:
-      - spawnerID: spawner_1
-        wave: {fileID: 0}
       - spawnerID: spawner_2
         wave: {fileID: 11400000, guid: 24c2080b2519afb4f843c610ff3e0631, type: 2}
-    prepTime: 5
+      delayAfter: 0
+    prepTime: 2
   - waves:
     - spawners:
-      - spawnerID: spawner_1
+      - spawnerID: spawner_2
         wave: {fileID: 11400000, guid: 24c2080b2519afb4f843c610ff3e0631, type: 2}
-    prepTime: 5
+      delayAfter: 0
+    prepTime: 10
   transitionTime: 1

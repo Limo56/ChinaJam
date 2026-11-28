@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 0}
   m_Name: TestEssence3
   m_EditorClassIdentifier: Assembly-CSharp::EssenceData
-  displayName: Essence
-  color: {r: 0.24653268, g: 1, b: 0, a: 1}
+  displayName: Essence_3
+  color: {r: 0.14867687, g: 1, b: 0, a: 1}
   pickupPrefab: {fileID: 8712131519819865449, guid: 76def5eaabac95c4487f3dba708adf54, type: 3}

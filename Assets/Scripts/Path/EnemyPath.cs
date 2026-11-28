@@ -3,6 +3,8 @@ using UnityEngine;
 public class EnemyPath : MonoBehaviour
 {
     public string id = "main";
+    [Min(0f)] public float width = 2f;          // ширина дороги
+    public float HalfWidth => width * 0.5f;
     public Color gizmoColor = Color.yellow;
 
     Vector3[] points;
@@ -62,6 +64,15 @@ public class EnemyPath : MonoBehaviour
             Gizmos.DrawSphere(p, 0.2f);
             if (i > 0) Gizmos.DrawLine(transform.GetChild(i - 1).position, p);
             UnityEditor.Handles.Label(p + Vector3.up * 0.4f, $"{id}:{i}");
+        }
+        Gizmos.color = new Color(gizmoColor.r, gizmoColor.g, gizmoColor.b, 0.5f);
+        for (int i = 1; i < transform.childCount; i++)
+        {
+            Vector3 a = transform.GetChild(i - 1).position;
+            Vector3 b = transform.GetChild(i).position;
+            Vector3 side = Vector3.Cross(Vector3.up, (b - a).normalized) * HalfWidth;
+            Gizmos.DrawLine(a + side, b + side);
+            Gizmos.DrawLine(a - side, b - side);
         }
     }
 #endif

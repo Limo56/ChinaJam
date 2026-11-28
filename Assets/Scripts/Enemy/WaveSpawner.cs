@@ -31,27 +31,14 @@ public class WaveSpawner : MonoBehaviour
             Debug.LogWarning($"EnemyPath не найден в родителях объекта {gameObject.name}!", this);
         }
     }
-    // IEnumerator Start()
-    // {
-    //     foreach (var wave in waves)
-    //     {
-    //         foreach (var g in wave.groups)
-    //             for (int i = 0; i < g.count; i++)
-    //             {
-    //                 EnemyPool.Spawn(g.enemy, path);
-    //                 yield return new WaitForSeconds(g.interval);
-    //             }
-    //         yield return new WaitForSeconds(wave.delayAfter);
-    //     }
-    // }
     public IEnumerator RunWave(WaveData wave)
     {
         foreach (var g in wave.groups)
             for (int i = 0; i < g.count; i++)
             {
-                Debug.Log(path.name + " " + i + " ");
+                //Debug.Log(path.name + " " + i + " ");
                 EnemyPool.Spawn(g.enemy, path);
-                yield return new WaitForSeconds(g.interval);
+                yield return new WaitForSeconds(Random.Range(g.intervalMin, g.intervalMax));
             }
     }
 }

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: TestEnemy
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   prefab: {fileID: 6870219638621337425, guid: 29f2638b28fadc54b829261e4a755404, type: 3}
-  maxHp: 30
-  speed: 3
+  maxHp: 60
+  speed: 2
   deckDamage: 10
   attackInterval: 3
   loot: {fileID: 11400000, guid: 270b732d97c912044b8b215b6b5570ed, type: 2}

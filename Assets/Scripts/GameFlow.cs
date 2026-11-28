@@ -19,6 +19,7 @@ public class LevelData : ScriptableObject
     public struct RoundWave
     {
         public SpawnerData[] spawners;
+        public float delayAfter;
     }
 
     [Serializable]
@@ -114,24 +115,24 @@ public class GameFlow : MonoBehaviour
                     StartCoroutine(spawner.RunWave(spawnerData.wave));
                 }
 
-                yield return 3f;
-
-                // Ждём уничтожения всех врагов
-                yield return new WaitUntil(
-                    () => EnemyRegistry.Active.Count == 0
-                );
+                yield return new WaitForSeconds(wave.delayAfter);
             }
         }
 
-        SetPhase(GamePhase.Victory);
+        yield return new WaitUntil(
+            () => EnemyRegistry.Active.Count == 0
+        );
+        //SetPhase(GamePhase.Victory);
+        SetPhase(GamePhase.Prep);
+        Debug.Log("Victory!");
     }
 
     void Defeat()
     {
         StopAllCoroutines();
         SetPhase(GamePhase.Defeat);
+        Debug.Log("Lose!");
     }
-
     static void SetPhase(GamePhase p)
     {
         Phase = p;

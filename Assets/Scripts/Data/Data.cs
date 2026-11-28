@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
@@ -13,7 +15,7 @@ public class TowerData : ScriptableObject
     [Header("Лут")]
     public EssenceData boostedEssence;                 // чей шанс повышает; пусто = никакой
     [Min(1f)] public float lootChanceMultiplier = 1.5f; // 10% -> 15%
-    public int upgradeSlots = 2;
+    public int upgradeSlots = 99;
 }
 
 [CreateAssetMenu(menuName = "TD/Enemy")]
@@ -42,9 +44,13 @@ public class StatusEffectData : ScriptableObject
 [CreateAssetMenu(menuName = "TD/Wave")]
 public class WaveData : ScriptableObject
 {
-    [System.Serializable] public struct Group { public EnemyData enemy; public int count; public float interval; }
+    [System.Serializable] public struct Group { 
+        public EnemyData enemy; 
+        public int count; 
+        public float intervalMin;
+        public float intervalMax;
+    }
     public Group[] groups;
-    public float delayAfter = 5f;
 }
 
 [CreateAssetMenu(menuName = "TD/Essence")]
@@ -53,4 +59,20 @@ public class EssenceData : ScriptableObject
     public string displayName = "Essence";
     public Color color = Color.white;
     public LootPickup pickupPrefab;      // можно один префаб на все виды: цвет красится из color
+}
+
+public enum StatType { Damage, FireRate, Range, Area, ChainJumps, LootChance }
+public enum ModOp { Add, Mul }             // Mul: 0.2 = +20%
+
+[CreateAssetMenu(menuName = "TD/Upgrade")]
+public class UpgradeData : ScriptableObject
+{
+    [Serializable] public struct Mod { public StatType stat; public ModOp op; public float value; }
+    [Serializable] public struct essCost { public EssenceData essence; public int amount; }
+
+    public string displayName = "Amulet";
+    public Sprite icon;
+    [SerializeField] public List<Mod> mods;
+    [SerializeField] public List<essCost> cost;
+    public StatusEffectData addEffect;
 }

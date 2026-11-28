@@ -114,9 +114,4 @@ public class LootPickup : MonoBehaviour
         Pool.Release(this);
     }
 
-    // временная заглушка, пока нет системы игрока
-    void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Player")) Collect();
-    }
 }

@@ -15,5 +15,5 @@ MonoBehaviour:
   groups:
   - enemy: {fileID: 11400000, guid: eb12d864a19961f4986b873c5e2ee111, type: 2}
     count: 4
-    interval: 0.6
-  delayAfter: 10
+    intervalMin: 0.3
+    intervalMax: 1

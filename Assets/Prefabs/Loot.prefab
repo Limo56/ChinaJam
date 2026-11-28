@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3181304750008644459}
   - component: {fileID: 4844148172257317566}
   - component: {fileID: 8712131519819865449}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Loot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -111,8 +111,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1.348841, y: 1.152762, z: 1.1954854}
+  m_Center: {x: -0.0017821918, y: -0.011481761, z: 0.0021214653}
 --- !u!114 &8712131519819865449
 MonoBehaviour:
   m_ObjectHideFlags: 0

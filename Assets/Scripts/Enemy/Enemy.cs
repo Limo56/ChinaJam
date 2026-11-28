@@ -42,7 +42,7 @@ public class Enemy : MonoBehaviour
         Health.Init(d.maxHp);
         Mover.Init(path, d.speed);
     //     Status.Clear();
-    
+
         Health.OnDied -= OnDied;
         Health.OnDied += OnDied;
         EnemyRegistry.Add(this);

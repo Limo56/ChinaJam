@@ -20,4 +20,4 @@ MonoBehaviour:
   onHitEffects: []
   boostedEssence: {fileID: 11400000, guid: a3947e83cbd5883439bab122eab528ff, type: 2}
   lootChanceMultiplier: 5
-  upgradeSlots: 2
+  upgradeSlots: 99

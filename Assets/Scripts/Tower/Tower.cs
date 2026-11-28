@@ -1,15 +1,17 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 public class Tower : MonoBehaviour
 {
+    [SerializeField] public float currentDamage;
     public TowerData data;
     float cooldown;
     Enemy target;
     public Transform firePoint;                      // дуло; если не задано, центр башни
     public Vector3 FirePosition => firePoint ? firePoint.position : transform.position;
     public TowerStats Stats { get; private set; }
-    readonly List<UpgradeData> installed = new();  
+    public List<UpgradeData> installed = new();
 
     void Awake() => Stats = TowerStats.Build(data, installed);
 
@@ -17,18 +19,19 @@ public class Tower : MonoBehaviour
     {
         if (GameFlow.Phase != GamePhase.Prep || installed.Count >= data.upgradeSlots) return false;
         installed.Add(u);
-        Stats = TowerStats.Build(data, installed);   // новый объект, а не правка старого
+        Stats = TowerStats.Build(data, installed);
         return true;
     }
 
     void Update()
     {
+        currentDamage = Stats.damage;
         cooldown -= Time.deltaTime;
 
         // залипание: держим цель, пока жива и в радиусе
-        if (!IsValid(target))
+        if (!IsValid(target)) {
             target = Targeting.Select(data.targeting, transform.position, data.range, EnemyRegistry.Active);
-
+        }
         if (target != null && cooldown <= 0f)
         {
             data.attack.Execute(this, target);
@@ -40,12 +43,14 @@ public class Tower : MonoBehaviour
         e != null && e.gameObject.activeInHierarchy && e.Health.Current > 0 &&
         (e.transform.position - transform.position).sqrMagnitude <= data.range * data.range;
 
-    void OnDrawGizmosSelected()
+#if UNITY_EDITOR
+    void OnDrawGizmos()
     {
         if (data == null) return;
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, data.range);
     }
+#endif
 }
 
 public class ImpactContext

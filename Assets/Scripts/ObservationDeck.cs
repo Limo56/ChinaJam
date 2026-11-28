@@ -14,5 +14,12 @@ public class ObservationDeck : MonoBehaviour
         Instance = this;
         Health = GetComponent<Health>();
         Health.Init(maxHp);                // на HUD полоску хп подвесим через OnChanged
+        //Health.OnDied += OnDied;
     }
+
+    // void OnDied()
+    // {
+    //     Debug.Log("Deck_Death");
+    //     GamePhase.Defeat();
+    // }
 }

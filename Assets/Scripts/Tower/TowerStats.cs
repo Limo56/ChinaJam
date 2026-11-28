@@ -2,21 +2,6 @@ using UnityEngine;
 using System;
 using System.Collections.Generic;
 
-public enum StatType { Damage, FireRate, Range, Area, ChainJumps, LootChance }
-public enum ModOp { Add, Mul }             // Mul: 0.2 = +20%
-
-[CreateAssetMenu(menuName = "TD/Upgrade")]
-public class UpgradeData : ScriptableObject
-{
-    [Serializable] public struct Mod { public StatType stat; public ModOp op; public float value; }
-
-    public string displayName;
-    public Sprite icon;
-    public Mod[] mods;
-    public StatusEffectData addEffect;     // необязательно: башня начинает накладывать статус
-    public EssenceData boostEssence;       // необязательно: башня усиливает шанс этой эссенции
-}
-
 public class TowerStats
 {
     public float damage, fireRate, range, area, lootMult;
@@ -36,7 +21,6 @@ public class TowerStats
             foreach (var m in u.mods)
                 if (m.op == ModOp.Add) add[(int)m.stat] += m.value; else mul[(int)m.stat] += m.value;
             if (u.addEffect != null && !fx.Contains(u.addEffect)) fx.Add(u.addEffect);
-            if (u.boostEssence != null) boost = u.boostEssence;
         }
 
         float F(StatType s, float b) => (b + add[(int)s]) * (1f + mul[(int)s]);

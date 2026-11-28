@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: TestSingleAttack
   m_EditorClassIdentifier: Assembly-CSharp::SingleAttack
   projectilePrefab: {fileID: -2988088347032639889, guid: 489838d51a7a5a747af0e2a8f2e356bf, type: 3}
-  projectileSpeed: 15
+  projectileSpeed: 12

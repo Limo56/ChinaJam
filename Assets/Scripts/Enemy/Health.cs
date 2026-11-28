@@ -4,8 +4,8 @@ using UnityEngine;
 public class Health : MonoBehaviour
 {
     public event Action OnDied;
-    public event Action<float> OnDamaged;          // сколько урона реально прошло
-    public event Action<float, float> OnChanged;   // current, max (для полоски хп)
+    public event Action<float> OnDamaged;
+    public event Action<float, float> OnChanged;
 
     public float Max { get; private set; }
     public float Current;// { get; private set; }
@@ -13,7 +13,6 @@ public class Health : MonoBehaviour
     public TowerData Killer { get; private set; }
     public float Normalized => Max > 0f ? Current / Max : 0f;
 
-    /// Вызывать при каждом (пере)использовании объекта: полный сброс.
     public void Init(float maxHp)
     {
         Max = maxHp;
@@ -27,7 +26,7 @@ public class Health : MonoBehaviour
     {
         if (IsDead || info.amount <= 0f) return;
 
-        Debug.Log(gameObject.name + "  -" + info.amount + " HP");
+        //Debug.Log(gameObject.name + "  -" + info.amount + " HP");
 
         float dealt = Mathf.Min(info.amount, Current);
         Current -= dealt;
