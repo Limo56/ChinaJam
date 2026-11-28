@@ -9,12 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: e9c184971db636749a7aca7982026332, type: 3}
   m_Name: ChainAttack
   m_EditorClassIdentifier: Assembly-CSharp::ChainAttack
   projectilePrefab: {fileID: 6913935249892589089, guid: bc00ef29e0235a445a88ab6944687b2d, type: 3}
   projectileSpeed: 18
-  tint: {r: 0, g: 0.08695984, b: 1, a: 1}
+  tint: {r: 0.28962517, g: 0, b: 1, a: 1}
   visualScale: 1
   impactPrefab: {fileID: 4336660142748418975, guid: d3df000f2d88fa643b33354e71c11c26, type: 3}
   maxJumps: 4

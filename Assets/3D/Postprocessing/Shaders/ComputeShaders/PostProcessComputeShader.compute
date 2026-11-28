@@ -1,0 +1,141 @@
+#pragma kernel JFAInitialize
+#pragma kernel JFAStep
+#pragma kernel JFAResult
+
+#pragma exclude_renderers gles3
+#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+Texture2D<float> _DepthMap;
+Texture2D<float4> _InputTexture;
+RWTexture2D<float4> _OutputTexture;
+RWTexture2D<float2> _InitializeResult;
+
+uint _Width;
+uint _Height;
+int _StepSize;
+float _depthThreshold;
+
+[numthreads(8,8,1)]
+void JFAInitialize (uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= _Width || id.y >= _Height) return;
+    
+    int2 coord = int2(id.xy);
+
+    float depthArray[3][3];
+    int x = 0, y = 0, i = 0;
+    
+    [unroll]
+    for (y = -1; y <= 1; y++)
+    {
+        [unroll]
+        for (x = -1; x <= 1; x++)
+        {
+            depthArray[x + 1][y + 1] = LinearEyeDepth(_DepthMap[clamp(coord + int2(x,  y), int2(0, 0), int2(_Width - 1, _Height - 1))], _ZBufferParams);
+        }
+    }
+    
+    float firstDetArray[3][3];
+    float det = 0.0f;
+    
+    [unroll]
+    for (y = -1; y <= 1; y++)
+    {
+        [unroll]
+        for (x = -1; x <= 1; x++)
+        {
+            float localDet = depthArray[1][1] - depthArray[x + 1][y + 1];
+            firstDetArray[x + 1][y + 1] = localDet;
+            det += localDet;
+        }
+    }
+    
+    float2 dets[4] = {
+        float2(firstDetArray[0][0], firstDetArray[2][2]),
+        float2(firstDetArray[1][0], firstDetArray[1][2]),
+        float2(firstDetArray[0][2], firstDetArray[2][0]),
+        float2(firstDetArray[0][1], firstDetArray[2][1])
+    };
+    
+    float cornerJump = 0.0f;
+    float silhouetteJump = 0.0f;
+    
+    [unroll]
+    for (i = 0; i < 4; i++)
+    {
+        float det1 = dets[i].x;
+        float det2 = dets[i].y;
+        
+        cornerJump = max(abs(det1 + det2) / (abs(det1) + abs(det2) + 0.005f), cornerJump);
+        silhouetteJump = max(max(abs(det1), abs(det2)) / depthArray[1][1], silhouetteJump);
+    }
+    
+    float minNeighbor = min(min(min(depthArray[0][0], depthArray[2][2]), min(depthArray[0][1], depthArray[2][1])), min(min(depthArray[1][0], depthArray[1][2]), min(depthArray[0][2], depthArray[2][0])));
+    bool isOuterEdge = (depthArray[1][1] - minNeighbor) > _depthThreshold;
+    
+    bool isEdge = (cornerJump > 0.5 || silhouetteJump > 0.2) && isOuterEdge;
+    _InitializeResult[coord] = isEdge ? float2(1.0f, 0.0f) : float2(0.0f, 0.0f);
+    _OutputTexture[coord] = float4(isEdge ? float2(coord) : float2(-1.0f, -1.0f), 0.0f, 0.0f);
+
+}
+
+[numthreads(8,8,1)]
+void JFAStep (uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= _Width || id.y >= _Height) return;
+    
+    int2 coord = int2(id.xy);
+    
+    int2 maxBounds = int2(_Width - 1, _Height - 1);
+
+    float2 bestSeed = float2(-1e6f, -1e6f);
+    float minDistance = 1e20f;
+
+    [unroll]
+    for (int y = -1; y <= 1; y++)
+    {
+        [unroll]
+        for (int x = -1; x <= 1; x++)
+        {
+            float2 seed = _InputTexture[clamp(coord + int2(x, y) * int(_StepSize), int2(0, 0), maxBounds)].xy;
+            
+            [flatten]
+            if (all(seed == float2(-1.0f, -1.0f)))
+            {
+                continue;
+            }
+            
+            float2 diff = float2(coord) - seed;
+            float len = dot(diff, diff);
+
+            [flatten]
+            if (len < minDistance)
+            {
+                minDistance = len;
+                bestSeed = seed;
+            }
+        }
+    }
+
+    _OutputTexture[coord] = float4(bestSeed, 0.0f, 0.0f);
+}
+
+[numthreads(8,8,1)]
+void JFAResult (uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= _Width || id.y >= _Height) return;
+    
+    int2 coord = int2(id.xy);
+    
+    int2 maxBounds = int2(_Width - 1, _Height - 1);
+    
+    float2 seed1 = _InputTexture[coord].xy;
+    
+    float sreenEdgeDistance = min(min(maxBounds.x - coord.x, maxBounds.y - coord.y), min(coord.x, coord.y));
+    
+    float minDistance1 = sqrt(dot(seed1 - coord, seed1 - coord));
+    float minDistance2 = sreenEdgeDistance < minDistance1 ? sreenEdgeDistance : minDistance1;
+    
+    //_OutputTexture[coord] = sqrt(dot(seed - coord, seed - coord)) / 100;
+    _OutputTexture[coord] = float4(minDistance1, minDistance2, 0.0f, 0.0f);
+}

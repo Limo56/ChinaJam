@@ -15,3 +15,4 @@ MonoBehaviour:
   foldersToCreate:
   - Scripts
   - Prefabs
+  - Data

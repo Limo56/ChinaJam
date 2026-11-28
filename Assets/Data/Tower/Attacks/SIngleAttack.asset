@@ -9,11 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: ef725d09b66688b4f815476420750c56, type: 3}
   m_Name: SIngleAttack
   m_EditorClassIdentifier: Assembly-CSharp::SingleAttack
   projectilePrefab: {fileID: 7600779728326949525, guid: c2dddded3bf197841a7607b24a2902b3, type: 3}
-  projectileSpeed: 14
-  tint: {r: 0, g: 1, b: 0.91496396, a: 1}
+  projectileSpeed: 15
+  tint: {r: 0, g: 1, b: 0.86768293, a: 1}
   visualScale: 1
   impactPrefab: {fileID: 4336660142748418975, guid: d3df000f2d88fa643b33354e71c11c26, type: 3}

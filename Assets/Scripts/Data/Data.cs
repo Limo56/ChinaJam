@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "TD/Tower")]
@@ -15,18 +14,7 @@ public class TowerData : ScriptableObject
     [Header("Лут")]
     public EssenceData boostedEssence;                 // чей шанс повышает; пусто = никакой
     [Min(1f)] public float lootChanceMultiplier = 1.5f; // 10% -> 15%
-    public int upgradeSlots = 99;
-}
-
-[CreateAssetMenu(menuName = "TD/Enemy")]
-public class EnemyData : ScriptableObject
-{
-    public Enemy prefab;
-    public float maxHp = 100f;
-    public float speed = 2f;
-    public float deckDamage = 10f;
-    public float attackInterval = 3f;
-    public LootTable loot;
+    public int upgradeSlots = 5;
 }
 
 public enum StatusType { Burn, Freeze, Stun }
