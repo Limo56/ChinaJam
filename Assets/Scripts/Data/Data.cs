@@ -15,7 +15,7 @@ public class TowerData : ScriptableObject
     [Header("Лут")]
     public EssenceData boostedEssence;                 // чей шанс повышает; пусто = никакой
     [Min(1f)] public float lootChanceMultiplier = 1.5f; // 10% -> 15%
-    public int upgradeSlots = 99;
+    public int upgradeSlots = 5;
 }
 
 [CreateAssetMenu(menuName = "TD/Enemy")]

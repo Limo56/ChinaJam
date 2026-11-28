@@ -20,6 +20,10 @@ public class PlayerInteraction : MonoBehaviour
     private TowerPoint currentTargetPoint;
     private TestCrafting currentTargetTest;
     private int currentSlot = 1;
+    private string interactKey = "E";
+
+    private UpgradeData SelectedUpgrade =>
+        currentSlot >= 0 && currentSlot < upgradeDatas.Count ? upgradeDatas[currentSlot] : null;
 
     private void Awake()
     {
@@ -30,12 +34,12 @@ public class PlayerInteraction : MonoBehaviour
             playerCamera = Camera.main;
         }
 
-        foreach(UpgradeData up in upgradeDatas)
+        foreach (UpgradeData up in upgradeDatas)
         {
             inventory.upgradesCounter[up] = 0;
         }
 
-        foreach(EssenceData es in essenceDatas)
+        foreach (EssenceData es in essenceDatas)
         {
             inventory.essenceCounter[es] = 0;
         }
@@ -43,21 +47,43 @@ public class PlayerInteraction : MonoBehaviour
 
     private void OnEnable()
     {
-        inputActions.Player.Enable();
         inputActions.Player.Interact.performed += OnInteract;
         inputActions.Player.SelectSlot.performed += OnSelectSlot;
+        InputMode.Changed += OnInputModeChanged;
+
+        // название клавиши берём из привязки, поэтому оно верно и после смены раскладки действий
+        string key = inputActions.Player.Interact.GetBindingDisplayString(0);
+        interactKey = string.IsNullOrEmpty(key) ? "E" : key;
+
+        OnInputModeChanged(InputMode.IsUI);
     }
 
     private void OnDisable()
     {
+        InputMode.Changed -= OnInputModeChanged;
         inputActions.Player.Interact.performed -= OnInteract;
         inputActions.Player.SelectSlot.performed -= OnSelectSlot;
         inputActions.Player.Disable();
+        Hints.ClearPrompt();
+    }
+
+    // в меню игровой ввод этого скрипта выключается
+    private void OnInputModeChanged(bool ui)
+    {
+        if (ui) inputActions.Player.Disable();
+        else inputActions.Player.Enable();
     }
 
     private void Update()
     {
+        if (InputMode.IsUI)
+        {
+            Hints.ClearPrompt();
+            return;
+        }
+
         FindInSight();
+        UpdatePrompt();
     }
 
     private void FindInSight()
@@ -76,7 +102,7 @@ public class PlayerInteraction : MonoBehaviour
 
             currentTargetTower = hit.collider.GetComponentInParent<Tower>();
             if (currentTargetTower != null) return;
-            
+
             currentTargetPoint = hit.collider.GetComponentInParent<TowerPoint>();
             if (currentTargetPoint != null) return;
 
@@ -84,70 +110,97 @@ public class PlayerInteraction : MonoBehaviour
         }
     }
 
+    private void UpdatePrompt()
+    {
+        if (currentTargetLoot != null)
+        {
+            Hints.SetPrompt(interactKey, $"подобрать {currentTargetLoot.Essence.displayName}");
+        }
+        else if (currentTargetTower != null)
+        {
+            var up = SelectedUpgrade;
+
+            if (up == null)
+                Hints.SetPrompt(interactKey, "выбери амулет (клавиши слотов)", false);
+            else if (!currentTargetTower.CanInstall(out string reason))
+                Hints.SetPrompt(interactKey, reason, false);
+            else if (inventory.upgradesCounter[up] < 1)
+                Hints.SetPrompt(interactKey, $"нет амулета «{up.displayName}»", false);
+            else
+                Hints.SetPrompt(interactKey, $"установить «{up.displayName}»");
+        }
+        else if (currentTargetPoint != null)
+        {
+            Hints.SetPrompt(interactKey, "поставить башню");      // подставь текст под своё действие
+        }
+        else if (currentTargetTest != null)
+        {
+            var up = currentTargetTest.upgrade;
+            Hints.SetPrompt(interactKey, up != null ? $"создать «{up.displayName}»" : "создать");
+        }
+        else
+        {
+            Hints.ClearPrompt();
+        }
+    }
+
     private void OnInteract(InputAction.CallbackContext context)
     {
-        if (!(currentTargetLoot == null))
+        if (InputMode.IsUI) return;
+
+        if (currentTargetLoot != null)
         {
-            Debug.Log("Loot!");
             inventory.PickupEssence(currentTargetLoot.Essence);
             currentTargetLoot.Collect();
-
             currentTargetLoot = null;
         }
-        if (!(currentTargetTower == null))
+        if (currentTargetTower != null)
         {
-            Debug.Log("Tower!");
-            if (inventory.upgradesCounter[upgradeDatas[currentSlot]] < 1)
-            {
-                Debug.Log("Недостаточно апгрейдов!");
-                return;
-            }
-            if (!currentTargetTower.TryInstall(upgradeDatas[currentSlot]))
-            {
-                Debug.Log("Не получилось");
-            }
-            else
-            {
-                inventory.SpendUpgrade(upgradeDatas[currentSlot]);
-            }
+            TryInstallOnTower();
         }
-        if (!(currentTargetPoint == null))
+        if (currentTargetPoint != null)
         {
-            Debug.Log("TowerPoint!");
             currentTargetPoint.Interact(inventory);
         }
-        if (!(currentTargetTest == null))
+        if (currentTargetTest != null)
         {
-            Debug.Log("CraftingTest!");
-            UpgradeData data = currentTargetTest.upgrade;
-            Craft(data);
+            Craft(currentTargetTest.upgrade);
         }
+    }
+
+    private void TryInstallOnTower()
+    {
+        var up = SelectedUpgrade;
+        if (up == null) { Hints.Toast("Амулет не выбран"); return; }
+
+        if (!currentTargetTower.CanInstall(out string reason)) { Hints.Toast(reason); return; }
+
+        if (inventory.upgradesCounter[up] < 1) { Hints.Toast($"Нет амулета «{up.displayName}»"); return; }
+
+        if (currentTargetTower.TryInstall(up)) inventory.SpendUpgrade(up);
+        else Hints.Toast("Не получилось установить амулет");
     }
 
     private void OnSelectSlot(InputAction.CallbackContext context)
     {
-        // Получаем номер нажатой клавиши (от 1 до 10)
         int slotNumber = Mathf.RoundToInt(context.ReadValue<float>());
 
-        Debug.Log($"Выбран слот №{slotNumber} (индекс: {slotNumber})");
-        if(slotNumber - 1 < upgradeDatas.Count)
+        if (slotNumber >= 1 && slotNumber - 1 < upgradeDatas.Count)
         {
             currentSlot = slotNumber - 1;
-            //inventory.GetUpgrade(upgradeDatas[slotNumber - 1]);
         }
-        //SelectItem(slotIndex);
     }
 
     //Надеюсь временно
     private void Craft(UpgradeData data)
     {
-        if (!inventory.TrySpendEssence(data))
+        if (GameFlow.Phase != GamePhase.Prep)
         {
-            Debug.Log("Не удалось скрафтить!");
+            Hints.Toast(Hints.NoCraftInCombat);
+            return;
         }
-        else
-        {
-            inventory.GetUpgrade(data);
-        }
+
+        if (!inventory.TrySpendEssence(data)) Hints.Toast("Не хватает эссенции");
+        else inventory.GetUpgrade(data);
     }
 }

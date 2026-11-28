@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 0}
   m_Name: TestUpgrade2
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
-  displayName: Amulet
-  icon: {fileID: 0}
+  displayName: Amulet_2
+  icon: {fileID: -1080868439, guid: acf1c3fc90cec3e4b8ccef670722104d, type: 3}
   mods:
   - stat: 0
     op: 0

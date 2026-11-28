@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[DefaultExecutionOrder(1000)]
 [DisallowMultipleComponent]
 public class HealthBar : MonoBehaviour
 {
@@ -25,7 +26,6 @@ public class HealthBar : MonoBehaviour
     Health health;
     Transform root;
     SpriteRenderer bg, fill;
-    Camera cam;
     float top;
     float displayed = 1f;
 
@@ -98,8 +98,13 @@ public class HealthBar : MonoBehaviour
         float y = autoHeight ? top + offsetY : offsetY;
         root.position = transform.position + Vector3.up * y;
 
-        if (cam == null) cam = Camera.main;
-        if (cam != null) root.rotation = cam.transform.rotation;
+        var cam = ViewCamera.Current;
+        if (cam != null)
+        {
+            Vector3 toCam = cam.transform.position - root.position;
+            if (toCam.sqrMagnitude > 0.0001f)
+                root.rotation = Quaternion.LookRotation(-toCam, cam.transform.up);   // лицом к игроку
+        }
 
         bg.transform.localPosition = new Vector3(-width * 0.5f, 0f, 0f);
         bg.transform.localScale = new Vector3(width, thickness, 1f);

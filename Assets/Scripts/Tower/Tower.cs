@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using System;
 
 public class Tower : MonoBehaviour
 {
@@ -13,19 +14,54 @@ public class Tower : MonoBehaviour
     public TowerStats Stats { get; private set; }
     public List<UpgradeData> installed = new();
 
-    void Awake() => Stats = TowerStats.Build(data, installed);
+    
+    [Header("Icons")]
+    [SerializeField] WorldSprite iconPrefab;          // префаб: SpriteRenderer + WorldSprite
+    [SerializeField] List<Transform> point;           // дочерние точки слотов (как было)
+    readonly List<WorldSprite> icons = new();         // созданные иконки по слотам
+
+    public bool CanInstall(out string reason)
+    {
+        if (GameFlow.Phase != GamePhase.Prep)
+        {
+            reason = "Улучшать башни можно только между боями";
+            return false;
+        }
+        if (installed.Count >= data.upgradeSlots)
+        {
+            reason = "Все слоты амулетов заняты";
+            return false;
+        }
+        reason = null;
+        return true;
+    }
 
     public bool TryInstall(UpgradeData u)
     {
-        if (GameFlow.Phase != GamePhase.Prep || installed.Count >= data.upgradeSlots) return false;
+        if (!CanInstall(out _)) return false;
+
         installed.Add(u);
         Stats = TowerStats.Build(data, installed);
+        ShowIcon(u, installed.Count - 1);
         return true;
+    }
+
+    void ShowIcon(UpgradeData u, int slot)
+    {
+        if (u.icon == null)       { Debug.LogWarning($"[{name}] у улучшателя '{u.name}' не задан icon", u); return; }
+        if (iconPrefab == null)   { Debug.LogWarning($"[{name}] не задан iconPrefab", this); return; }
+        if (slot >= point.Count)  { Debug.LogWarning($"[{name}] для слота {slot} нет точки (точек: {point.Count})", this); return; }
+
+        while (icons.Count <= slot) icons.Add(null);
+        if (icons[slot] == null)
+            icons[slot] = Instantiate(iconPrefab, point[slot]);     // ребёнок точки: уничтожится вместе с башней
+
+        icons[slot].Show(u.icon, point[slot].position);
     }
 
     void Update()
     {
-        currentDamage = Stats.damage;
+        //currentDamage = Stats.damage;
         cooldown -= Time.deltaTime;
 
         // залипание: держим цель, пока жива и в радиусе
