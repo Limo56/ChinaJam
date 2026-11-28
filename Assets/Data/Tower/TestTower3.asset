@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33564a80539b9ac46bd75f5b53e03746, type: 3}
+  m_Name: TestTower3
+  m_EditorClassIdentifier: Assembly-CSharp::TowerData
+  range: 10.72
+  fireRate: 1
+  damage: 10
+  targeting: 0
+  attack: {fileID: 11400000, guid: e4e51d14850f8fc44b694d81abe2e787, type: 2}
+  onHitEffects: []
+  boostedEssence: {fileID: 0}
+  lootChanceMultiplier: 1.5
+  upgradeSlots: 99

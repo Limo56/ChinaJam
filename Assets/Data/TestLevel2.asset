@@ -21,7 +21,7 @@ MonoBehaviour:
     - spawners:
       - spawnerID: spawner_2
         wave: {fileID: 11400000, guid: 24c2080b2519afb4f843c610ff3e0631, type: 2}
-      delayAfter: 0
+      delayAfter: 3
     prepTime: 2
   - waves:
     - spawners:

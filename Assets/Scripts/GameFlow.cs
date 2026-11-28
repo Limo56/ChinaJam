@@ -114,14 +114,14 @@ public class GameFlow : MonoBehaviour
 
                     StartCoroutine(spawner.RunWave(spawnerData.wave));
                 }
-
                 yield return new WaitForSeconds(wave.delayAfter);
             }
+            yield return new WaitUntil(
+                () => EnemyRegistry.Active.Count == 0
+            );
+            yield return new WaitForSeconds(3);
         }
 
-        yield return new WaitUntil(
-            () => EnemyRegistry.Active.Count == 0
-        );
         //SetPhase(GamePhase.Victory);
         SetPhase(GamePhase.Prep);
         Debug.Log("Victory!");

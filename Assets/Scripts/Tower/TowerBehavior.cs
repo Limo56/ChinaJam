@@ -4,8 +4,12 @@ using System.Collections.Generic;
 public abstract class AttackBehavior : ScriptableObject
 {
     [Header("Снаряд")]
-    public Projectile projectilePrefab;          // пусто = мгновенный удар (как раньше)
+    public Projectile projectilePrefab;
     public float projectileSpeed = 12f;
+    [Header("Визуал")]
+    public Color tint = Color.white;
+    public float visualScale = 1f;
+    public PooledEffect impactPrefab;
 
     public void Execute(Tower tower, Enemy target)
     {
@@ -29,6 +33,11 @@ public abstract class AttackBehavior : ScriptableObject
         ProjectilePool.Spawn(projectilePrefab, from, ctx, this, speed);
     }
 
+    protected void PlayImpact(Vector3 point, float radius)
+    {
+        if (impactPrefab != null) EffectPool.Play(impactPrefab, point, radius, tint);
+    }
+
     /// Вызывается, когда снаряд долетел.
     public abstract void OnImpact(ImpactContext ctx);
 
@@ -46,8 +55,10 @@ public class SingleAttack : AttackBehavior
 {
     public override void OnImpact(ImpactContext ctx)
     {
-        // цель умерла по пути: снаряд просто пропадает
-        if (ctx.TargetValid) Hit(ctx.tower, ctx.target, ctx.damage);
+        if (ctx.TargetValid){
+            Hit(ctx.tower, ctx.target, ctx.damage);
+            PlayImpact(ctx.point, 0.35f * visualScale);
+        }
     }
 }
 
@@ -58,7 +69,7 @@ public class SplashAttack : AttackBehavior
 
     public override void OnImpact(ImpactContext ctx)
     {
-        // взрывается в последней известной точке, даже если цель уже мертва
+        PlayImpact(ctx.point, radius);
         float r2 = radius * radius;
         foreach (var e in EnemyRegistry.Snapshot())
             if ((e.transform.position - ctx.point).sqrMagnitude <= r2)
@@ -86,6 +97,7 @@ public class ChainAttack : AttackBehavior
 
         ctx.hit.Add(ctx.target);
         Hit(ctx.tower, ctx.target, ctx.damage);
+        PlayImpact(ctx.point, 0.3f);
 
         if (ctx.jumpsLeft <= 0) return;
 

@@ -10,7 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 0}
-  m_Name: TestSingleAttack
+  m_Name: SIngleAttack
   m_EditorClassIdentifier: Assembly-CSharp::SingleAttack
-  projectilePrefab: {fileID: -2988088347032639889, guid: 489838d51a7a5a747af0e2a8f2e356bf, type: 3}
-  projectileSpeed: 12
+  projectilePrefab: {fileID: 7600779728326949525, guid: c2dddded3bf197841a7607b24a2902b3, type: 3}
+  projectileSpeed: 14
+  tint: {r: 0, g: 1, b: 0.91496396, a: 1}
+  visualScale: 1
+  impactPrefab: {fileID: 4336660142748418975, guid: d3df000f2d88fa643b33354e71c11c26, type: 3}

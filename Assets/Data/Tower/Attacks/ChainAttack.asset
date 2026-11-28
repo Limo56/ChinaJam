@@ -10,10 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 0}
-  m_Name: TestChainAttack
+  m_Name: ChainAttack
   m_EditorClassIdentifier: Assembly-CSharp::ChainAttack
-  projectilePrefab: {fileID: -2988088347032639889, guid: 489838d51a7a5a747af0e2a8f2e356bf, type: 3}
-  projectileSpeed: 12
+  projectilePrefab: {fileID: 6913935249892589089, guid: bc00ef29e0235a445a88ab6944687b2d, type: 3}
+  projectileSpeed: 18
+  tint: {r: 0, g: 0.08695984, b: 1, a: 1}
+  visualScale: 1
+  impactPrefab: {fileID: 4336660142748418975, guid: d3df000f2d88fa643b33354e71c11c26, type: 3}
   maxJumps: 4
   jumpRadius: 3
   falloff: 0.8

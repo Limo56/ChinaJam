@@ -13,6 +13,11 @@ public class Health : MonoBehaviour
     public TowerData Killer { get; private set; }
     public float Normalized => Max > 0f ? Current / Max : 0f;
 
+    void Awake()
+    {
+        if (!TryGetComponent<HealthBar>(out _)) gameObject.AddComponent<HealthBar>();
+    }
+
     public void Init(float maxHp)
     {
         Max = maxHp;

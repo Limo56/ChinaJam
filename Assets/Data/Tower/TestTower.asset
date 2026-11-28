@@ -16,7 +16,7 @@ MonoBehaviour:
   fireRate: 1
   damage: 10
   targeting: 0
-  attack: {fileID: 11400000, guid: e650fe23b44a4e948b6a19f611143969, type: 2}
+  attack: {fileID: 11400000, guid: 9fb1559360b46154ca32c06c60344f25, type: 2}
   onHitEffects: []
   boostedEssence: {fileID: 11400000, guid: 87980563846c82041a507704196ab9d4, type: 2}
   lootChanceMultiplier: 5

@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 6870219638621337425}
   - component: {fileID: -8551157532959530588}
   - component: {fileID: 4308624230406362745}
+  - component: {fileID: 4708081179670874861}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -158,3 +159,26 @@ MonoBehaviour:
   wobbleAmplitude: 0.3
   wobbleFrequency: 0.15
   turnSmoothing: 10
+--- !u!114 &4708081179670874861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2018743413192975540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad5ca92a25936e34eb4bf1561ae8e4d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBar
+  width: 1.52
+  thickness: 0.14
+  border: 0.02
+  autoHeight: 1
+  offsetY: 0.44
+  backgroundColor: {r: 0, g: 0, b: 0, a: 0.7}
+  fullColor: {r: 0.25, g: 0.85, b: 0.3, a: 1}
+  lowColor: {r: 0.9, g: 0.2, b: 0.15, a: 1}
+  hideWhenFull: 1
+  smoothSpeed: 2
+  sortingOrder: 100
