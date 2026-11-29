@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 public class HUDSelector : MonoBehaviour
 {
-    [SerializeField] List<UpgradeSlotUI> slots;
+    [SerializeField] List<GameObject> slots;
     [Serializable]
     public struct EssenceDisplay
     {
@@ -26,49 +26,16 @@ public class HUDSelector : MonoBehaviour
     [SerializeField] private List<UpgradeDisplay> upgradeDisplays;
 
     [SerializeField] private PlayerInteraction playerInteraction;
-    UpgradeSlotUI activeSlot;
 
     private void OnEnable()
     {
-        Debug.Log("Объект стал активным в иерархии");
-        activeSlot = null;
-        playerInteraction.inventory.OnInventoryChanged += UpdateUI;
+        playerInteraction.OnSelectUpgradeChange += UpdateUI;
         UpdateUI();
     }
     private void OnDisable()
     {
-        if(activeSlot != null)
-        {
-            activeSlot.outline.SetActive(false);
-        }
-        
-        playerInteraction.inventory.OnInventoryChanged -= UpdateUI;
+        playerInteraction.OnSelectUpgradeChange -= UpdateUI;
     }
-    public void SetActiveSlot(int slotIndex)
-    {
-        if(activeSlot != null)
-        {
-            activeSlot.outline.SetActive(false);
-        }
-        activeSlot = slots[slotIndex];
-        activeSlot.outline.SetActive(true);
-    }
-    public void Craft()
-    {
-        Debug.Log("Craft");
-        if (GameFlow.Phase != GamePhase.Prep)
-        {
-            Hints.Toast(Hints.NoCraftInCombat);
-            return;
-        }
-
-        UpgradeData data = activeSlot.data;
-        Debug.Log("Craft2");
-
-        if (!playerInteraction.inventory.TrySpendEssence(data)) Hints.Toast("Не хватает эссенции");
-        else playerInteraction.inventory.GetUpgrade(data);
-    }
-
     public void UpdateUI()
     {
         if (playerInteraction == null || playerInteraction.inventory == null) return;
@@ -89,5 +56,10 @@ public class HUDSelector : MonoBehaviour
             display.countText.text = amount.ToString();
             display.image.sprite = display.data.icon;
         }
+        foreach(var slot in slots)
+        {
+            slot.SetActive(false);
+        }
+        slots[playerInteraction.currentSlot].SetActive(true);
     }
 }

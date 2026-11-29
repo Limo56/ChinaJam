@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System;
 
 public class PlayerInteraction : MonoBehaviour
 {
@@ -19,8 +20,9 @@ public class PlayerInteraction : MonoBehaviour
     private Tower currentTargetTower;
     private TowerPoint currentTargetPoint;
     //private TestCrafting currentTargetTest;
-    private int currentSlot = 1;
+    public int currentSlot = 0;
     private string interactKey = "E";
+    public event Action OnSelectUpgradeChange;
 
     private UpgradeData SelectedUpgrade =>
         currentSlot >= 0 && currentSlot < upgradeDatas.Count ? upgradeDatas[currentSlot] : null;
@@ -50,10 +52,6 @@ public class PlayerInteraction : MonoBehaviour
         inputActions.Player.Interact.performed += OnInteract;
         inputActions.Player.SelectSlot.performed += OnSelectSlot;
         InputMode.Changed += OnInputModeChanged;
-
-        // название клавиши берём из привязки, поэтому оно верно и после смены раскладки действий
-        string key = inputActions.Player.Interact.GetBindingDisplayString(0);
-        interactKey = string.IsNullOrEmpty(key) ? "E" : key;
 
         OnInputModeChanged(InputMode.IsUI);
     }
@@ -189,6 +187,7 @@ public class PlayerInteraction : MonoBehaviour
         {
             currentSlot = slotNumber - 1;
         }
+        OnSelectUpgradeChange?.Invoke();
     }
 
     //Надеюсь временно

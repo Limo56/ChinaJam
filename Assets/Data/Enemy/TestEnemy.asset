@@ -9,11 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: bee3cf03d25c7214aa9ec0c998f59434, type: 3}
   m_Name: TestEnemy
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   prefab: {fileID: 6870219638621337425, guid: 29f2638b28fadc54b829261e4a755404, type: 3}
-  maxHp: 50
+  maxHp: 100
   speed: 2
   deckDamage: 10
   attackInterval: 3
