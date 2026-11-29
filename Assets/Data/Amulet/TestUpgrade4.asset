@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   displayName: Amulet_4
   describtion: Sm
-  icon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+  icon: {fileID: -26014354, guid: 03453b2881229074f8c108cef3197a63, type: 3}
   mods:
   - stat: 5
     op: 0

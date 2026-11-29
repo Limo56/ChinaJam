@@ -43,6 +43,7 @@ public class Tower : MonoBehaviour
         installed.Add(u);
         Stats = TowerStats.Build(data, installed);
         ShowIcon(u, installed.Count - 1);
+        GameEvents.RaiseAmuletInstalled();
         return true;
     }
 
@@ -61,6 +62,9 @@ public class Tower : MonoBehaviour
 
     void Update()
     {
+        if (Stats == null)
+            Stats = TowerStats.Build(data, installed);
+
         //currentDamage = Stats.damage;
         cooldown -= Time.deltaTime;
 
@@ -68,10 +72,11 @@ public class Tower : MonoBehaviour
         if (!IsValid(target)) {
             target = Targeting.Select(data.targeting, transform.position, data.range, EnemyRegistry.Active);
         }
-        if (target != null && cooldown <= 0f)
+        if (target != null && cooldown <= 0f && Stats.fireRate > 0f)
         {
             data.attack.Execute(this, target);
-            cooldown = 1f / data.fireRate;
+            AudioManager.PlaySfx(data.shotSound, FirePosition);
+            cooldown = 1f / Stats.fireRate;
         }
     }
 

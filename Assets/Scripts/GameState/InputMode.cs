@@ -8,6 +8,7 @@ public static class InputMode
 
     public static bool IsUI => blockers.Count > 0;
     public static event Action<bool> Changed;          // true = режим интерфейса
+    
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void Reset() { blockers.Clear(); Changed = null; }
@@ -23,5 +24,9 @@ public static class InputMode
     {
         if (!blockers.Remove(owner)) return;
         if (!IsUI) Changed?.Invoke(false);
+    }
+    public static void ClearAll()
+    {
+        blockers.Clear();
     }
 }

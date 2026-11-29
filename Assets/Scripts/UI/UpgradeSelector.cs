@@ -65,8 +65,14 @@ public class UpgradeSelector : MonoBehaviour
         UpgradeData data = activeSlot.data;
         Debug.Log("Craft2");
 
-        if (!playerInteraction.inventory.TrySpendEssence(data)) Hints.Toast("Не хватает эссенции");
-        else playerInteraction.inventory.GetUpgrade(data);
+        if (!playerInteraction.inventory.TrySpendEssence(data))
+        {
+            Hints.Toast("Не хватает эссенции");
+            return;
+        }
+
+        playerInteraction.inventory.GetUpgrade(data);
+        GameEvents.RaiseAmuletCrafted();
     }
 
     public void UpdateUI()

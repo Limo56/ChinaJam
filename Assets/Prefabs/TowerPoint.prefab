@@ -180,7 +180,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40b995be0dae96641bcdf35c7f6f10a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerPoint
-  towerPrefab: {fileID: 8678608618377275966, guid: 4d16281e9fe5c8a46925e581f41879ee, type: 3}
   buildAnchor: {fileID: 5172251337334967203}
 --- !u!1 &7723483685849137495
 GameObject:

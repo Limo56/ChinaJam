@@ -9,21 +9,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 96ae3aa79b551274390969874ff2421c, type: 3}
   m_Name: TestUpgrade1
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
-  displayName: Amulet_1
-  describtion: Sm
-  icon: {fileID: 73041325, guid: 2d70006881d0a204f9aab22bdcb6c29c, type: 3}
+  displayName: "\u041E\u0431\u0435\u0440\u0435\u0433 \u041D\u0435\u0431\u0430"
+  describtion: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+    \u0443\u0440\u043E\u043D \u0430\u0442\u0430\u043A"
+  icon: {fileID: -349132810, guid: 92fd780e3b6de364eb990d85d00c35e3, type: 3}
   mods:
-  - stat: 2
+  - stat: 0
     op: 0
     value: 5
   cost:
   - essence: {fileID: 11400000, guid: 87980563846c82041a507704196ab9d4, type: 2}
-    amount: 1
-  - essence: {fileID: 11400000, guid: a3947e83cbd5883439bab122eab528ff, type: 2}
     amount: 2
+  - essence: {fileID: 11400000, guid: a3947e83cbd5883439bab122eab528ff, type: 2}
+    amount: 3
   - essence: {fileID: 11400000, guid: d31a4c1c9ff5d324f9d561560f424d4d, type: 2}
-    amount: 0
+    amount: 2
   addEffect: {fileID: 0}

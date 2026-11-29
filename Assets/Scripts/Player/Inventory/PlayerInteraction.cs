@@ -43,7 +43,7 @@ public class PlayerInteraction : MonoBehaviour
 
         foreach (EssenceData es in essenceDatas)
         {
-            inventory.essenceCounter[es] = 0;
+            inventory.essenceCounter[es] = 5;
         }
     }
 
@@ -82,6 +82,11 @@ public class PlayerInteraction : MonoBehaviour
 
         FindInSight();
         UpdatePrompt();
+
+        if (currentTargetLoot != null && inputActions.Player.Interact.IsPressed())
+        {
+            PickupCurrentLoot();
+        }
     }
 
     private void FindInSight()
@@ -129,7 +134,7 @@ public class PlayerInteraction : MonoBehaviour
         }
         else if (currentTargetPoint != null)
         {
-            Hints.SetPrompt(interactKey, currentTargetPoint.HasTower ? "отозвать защитника" : "призвать защитника");
+            Hints.SetPrompt(interactKey, currentTargetPoint.HasTower ? "отозвать защитника" : "выбрать башню");
         }
         // else if (currentTargetTest != null)
         // {
@@ -148,9 +153,7 @@ public class PlayerInteraction : MonoBehaviour
 
         if (currentTargetLoot != null)
         {
-            inventory.PickupEssence(currentTargetLoot.Essence);
-            currentTargetLoot.Collect();
-            currentTargetLoot = null;
+            PickupCurrentLoot();
         }
         if (currentTargetTower != null)
         {
@@ -158,12 +161,22 @@ public class PlayerInteraction : MonoBehaviour
         }
         if (currentTargetPoint != null)
         {
-            currentTargetPoint.Interact(inventory);
+            currentTargetPoint.Interact(inventory, TowerSelectionScreen.Instance);
         }
         // if (currentTargetTest != null)
         // {
         //     Craft(currentTargetTest.upgrade);
         // }
+    }
+
+    private void PickupCurrentLoot()
+    {
+        LootPickup loot = currentTargetLoot;
+        if (loot == null) return;
+
+        currentTargetLoot = null;
+        inventory.PickupEssence(loot.Essence);
+        loot.Collect();
     }
 
     private void TryInstallOnTower()

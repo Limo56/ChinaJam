@@ -3,7 +3,6 @@ using UnityEngine;
 public class TowerPoint : MonoBehaviour
 {
     [Header("Settings")]
-    [SerializeField] private Tower towerPrefab;
     [SerializeField] private Transform buildAnchor; // Точка спавна
 
     private Tower currentTower;
@@ -18,11 +17,17 @@ public class TowerPoint : MonoBehaviour
         }
     }
 
-    public void Interact(Inventory inventory)
+    public void Interact(Inventory inventory, TowerSelectionScreen selectionScreen)
     {
         if (!HasTower)
         {
-            BuildTower(towerPrefab); //пока заглушка, потом надо вызывать выбор башни
+            if (selectionScreen == null)
+            {
+                Debug.LogError("Не найден экран выбора башни.", this);
+                return;
+            }
+
+            selectionScreen.OpenFor(this, inventory);
         }
         else
         {
@@ -30,15 +35,45 @@ public class TowerPoint : MonoBehaviour
         }
     }
 
-    private void BuildTower(Tower tower)
+    public bool TryBuildTower(TowerData data, Inventory inventory)
     {
-        if (tower == null)
+        if (HasTower)
         {
-            Debug.LogWarning("Не назначен префаб башни в TowerPoint!", this);
-            return;
+            Debug.LogWarning("На постаменте уже установлена башня.", this);
+            return false;
         }
 
-        currentTower = Instantiate(towerPrefab, buildAnchor.position, buildAnchor.rotation, buildAnchor);
+        if (data == null || inventory == null)
+        {
+            Debug.LogError("Для постройки башни нужны TowerData и Inventory.", this);
+            return false;
+        }
+
+        if (data.towerPrefab == null)
+        {
+            Debug.LogError($"Для башни '{data.name}' не назначен префаб.", data);
+            return false;
+        }
+
+        if (!inventory.CanAfford(data)) return false;
+
+        var tower = Instantiate(data.towerPrefab, buildAnchor.position, buildAnchor.rotation, buildAnchor);
+        if (tower == null)
+        {
+            Debug.LogError("Не удалось создать префаб башни.", this);
+            return false;
+        }
+
+        tower.data = data;
+        if (!inventory.TrySpendEssence(data))
+        {
+            Destroy(tower.gameObject);
+            return false;
+        }
+
+        currentTower = tower;
+        GameEvents.RaiseTowerPlaced();
+        return true;
     }
 
     private void RemoveTower(Inventory inventory)

@@ -5,35 +5,6 @@ using System.Collections.Generic;
 
 public enum GamePhase { Prep, Combat, Victory, Defeat }
 
-[CreateAssetMenu(menuName = "TD/Level")]
-public class LevelData : ScriptableObject
-{
-    [Serializable]
-    public struct SpawnerData
-    {
-        public string spawnerID;
-        public WaveData wave;
-    }
-
-    [Serializable]
-    public struct RoundWave
-    {
-        public SpawnerData[] spawners;
-        public float delayAfter;
-    }
-
-    [Serializable]
-    public struct Round
-    {
-        public RoundWave[] waves;
-        public float prepTime;
-    }
-
-    public Round[] rounds;
-
-    public float transitionTime = 1f;
-}
-
 public class GameFlow : MonoBehaviour
 {
     public static GamePhase Phase { get; private set; }
@@ -41,6 +12,7 @@ public class GameFlow : MonoBehaviour
     public static float PrepTimeLeft { get; private set; }
     public static event Action<GamePhase> PhaseChanged;
     private Dictionary<string, WaveSpawner> spawners;
+    public static bool HoldPrepTimer { get; set; }
 
     [SerializeField] LevelData level;
     [SerializeField] ObservationDeck deck;
@@ -48,7 +20,8 @@ public class GameFlow : MonoBehaviour
     bool skipPrep;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatics() { PhaseChanged = null; Phase = GamePhase.Prep; }
+    static void ResetStatics() { PhaseChanged = null; Phase = GamePhase.Prep; GameFlow.HoldPrepTimer = false; }
+    public bool IsTutorial() => level != null && (level.name == "TutorialLevel");
 
     void Start()
     {
@@ -57,6 +30,15 @@ public class GameFlow : MonoBehaviour
     }
     void Awake()
     {
+        LevelData requestedLevel = SceneFlow.ConsumeSelectedLevel();
+        if (requestedLevel != null)
+            level = requestedLevel;
+        else if (level == null)
+            Debug.LogError("Для игровой сцены не назначена LevelData.", this);
+
+        Phase = GamePhase.Prep;
+        RoundIndex = 0;
+        PrepTimeLeft = 0f;
         spawners = new Dictionary<string, WaveSpawner>();
 
         foreach (var spawner in FindObjectsByType<WaveSpawner>(
@@ -86,9 +68,13 @@ public class GameFlow : MonoBehaviour
             PrepTimeLeft = round.prepTime;
             skipPrep = false;
 
-            while (PrepTimeLeft > 0f && !skipPrep)
+            while (true)
             {
-                PrepTimeLeft -= Time.deltaTime;
+                if (!HoldPrepTimer)                              // пока идёт обучение, таймер стоит
+                {
+                    if (skipPrep || PrepTimeLeft <= 0f) break;
+                    PrepTimeLeft -= Time.deltaTime;
+                }
                 yield return null;
             }
 
@@ -122,9 +108,7 @@ public class GameFlow : MonoBehaviour
             yield return new WaitForSeconds(2);
         }
 
-        //SetPhase(GamePhase.Victory);
-        SetPhase(GamePhase.Prep);
-        Debug.Log("Victory!");
+        Victory();
     }
 
     void Defeat()
@@ -132,6 +116,12 @@ public class GameFlow : MonoBehaviour
         StopAllCoroutines();
         SetPhase(GamePhase.Defeat);
         Debug.Log("Lose!");
+    }
+    void Victory()
+    {
+        StopAllCoroutines();
+        SetPhase(GamePhase.Victory);
+        Debug.Log("Victory!");
     }
     static void SetPhase(GamePhase p)
     {

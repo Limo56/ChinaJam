@@ -65,6 +65,12 @@ public class UIManager : MonoBehaviour
                 _allScreens[entry.screenName] = entry.screen;
             }
         }
+
+        foreach (var screen in FindObjectsByType<UIComponent>(
+            FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            _allScreens.TryAdd(screen.gameObject.name, screen);
+        }
     }
 
     private void Start()
