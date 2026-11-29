@@ -22,6 +22,11 @@ public static class LootPool
     {
         var p = GetPool(essence.pickupPrefab).Get();
         p.Init(essence, position);
+
+        // Случайный множитель от 85% до 115% от размера префаба
+        float randomMultiplier = Random.Range(0.85f, 1.15f);
+        p.transform.localScale = essence.pickupPrefab.transform.localScale * randomMultiplier;
+
         return p;
     }
 

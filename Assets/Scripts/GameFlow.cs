@@ -119,7 +119,7 @@ public class GameFlow : MonoBehaviour
             yield return new WaitUntil(
                 () => EnemyRegistry.Active.Count == 0
             );
-            yield return new WaitForSeconds(3);
+            yield return new WaitForSeconds(2);
         }
 
         //SetPhase(GamePhase.Victory);

@@ -67,8 +67,9 @@ public class FirstPersonController : MonoBehaviour
             lookSmoothTime
         );
 
-        float mouseX = currentLookInput.x * mouseSensitivity;
-        float mouseY = currentLookInput.y * mouseSensitivity;
+        float sens = mouseSensitivity * SettingsStore.Current.mouseSensitivity;
+        float mouseX = currentLookInput.x * sens;
+        float mouseY = currentLookInput.y * sens;
 
         xRotation -= mouseY;
         xRotation = Mathf.Clamp(xRotation, -maxLookAngle, maxLookAngle);

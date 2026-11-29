@@ -30,11 +30,13 @@ public class HUDSelector : MonoBehaviour
     private void OnEnable()
     {
         playerInteraction.OnSelectUpgradeChange += UpdateUI;
+        playerInteraction.inventory.OnInventoryChanged += UpdateUI;
         UpdateUI();
     }
     private void OnDisable()
     {
         playerInteraction.OnSelectUpgradeChange -= UpdateUI;
+        playerInteraction.inventory.OnInventoryChanged -= UpdateUI;
     }
     public void UpdateUI()
     {

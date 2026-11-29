@@ -15,6 +15,10 @@ public class TowerData : ScriptableObject
     public EssenceData boostedEssence;                 // чей шанс повышает; пусто = никакой
     [Min(1f)] public float lootChanceMultiplier = 1.5f; // 10% -> 15%
     public int upgradeSlots = 5;
+    [Header("UI")]
+    public string displayName;
+    public string describtion;
+    public Sprite icon;
 }
 
 public enum StatusType { Burn, Freeze, Stun }
