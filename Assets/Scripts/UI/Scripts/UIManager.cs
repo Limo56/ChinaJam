@@ -25,6 +25,7 @@ public class UIManager : MonoBehaviour
 {
     public static UIManager Instance { get; private set; }
     public static Camera ActiveCamera { get; private set; }
+    public string CurrentScreenName => _screenHistory.Count > 0 ? _screenHistory.Peek().screenName : null;
     private UIManager()
     {
         

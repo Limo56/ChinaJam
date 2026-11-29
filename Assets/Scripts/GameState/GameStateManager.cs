@@ -13,7 +13,7 @@ public interface IGameState
 public class GameStateMachine
 {
     private IGameState _currentState;
-
+    public IGameState Current => _currentState;
     public void ChangeState(IGameState next)
     {
         if (_currentState == next)
@@ -39,108 +39,100 @@ public class GameStateMachine
 
 public class GameStateManager : MonoBehaviour
 {
-    private InputAction _returnAction;
-    private GameStateMachine  _gameStateMachine;
     public static GameStateManager Instance { get; private set; }
 
-    
-    private GameStateManager()
+    [SerializeField] string craftingScreen = "Crafting";
+
+    GameStateMachine machine;
+    InputAction returnAction, craftAction;
+
+    void Awake()
     {
-        
+        if (Instance == null) Instance = this;
+        else { Destroy(gameObject); return; }
     }
-    
-    private void Awake()
+
+    void Start()
     {
-        if (Instance == null)
+        machine = new GameStateMachine();
+        machine.ChangeState(new PlayState());
+
+        returnAction = InputSystem.actions.FindAction("ReturnToPreviousScreen");
+        if (returnAction != null) returnAction.performed += OnReturn;
+
+        craftAction = InputSystem.actions.FindAction("OpenCrafting");
+        if (craftAction != null) craftAction.performed += OnCraft;
+        else Debug.LogWarning("Действие 'OpenCrafting' не найдено в Input Actions");
+    }
+
+    void OnDestroy()
+    {
+        if (returnAction != null) returnAction.performed -= OnReturn;
+        if (craftAction != null) craftAction.performed -= OnCraft;
+        if (Instance == this) Instance = null;
+    }
+
+    void OnReturn(InputAction.CallbackContext _) => machine?.OnCancel();
+
+    void OnCraft(InputAction.CallbackContext _)
+    {
+        if (machine.Current is MenuState menu && menu.RootScreen == craftingScreen) { Resume(); return; }
+        if (machine.Current is not PlayState) return;
+
+        if (GameFlow.Phase == GamePhase.Combat)
         {
-            Instance = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-    }
-
-    private void Start()
-    {
-        _gameStateMachine = new GameStateMachine();
-        _gameStateMachine.ChangeState(new PlayState());
-
-        _returnAction = InputSystem.actions.FindAction("ReturnToPreviousScreen");
-        
-        _returnAction.performed += onCancelPerformed =>
-        {
-            _gameStateMachine?.OnCancel();
-        };
-    }
-
-    public void ChangeState(IGameState next)
-    {
-        if (_gameStateMachine != null)
-        {
-            _gameStateMachine.ChangeState(next);
-        }
-    }
-}
-
-public class PauseState : IGameState
-{
-    public void Enter()
-    {
-        Time.timeScale = 0.0f;
-        Debug.Log("Enter");
-        UIManager uiManager = UIManager.Instance;
-    
-        uiManager.OpenScreen("Pause", false);
-    }
-    public void Update(float dt)
-    {
-        
-    }
-
-    public void Exit()
-    {
-        UIManager.Instance?.GoBack();
-        Time.timeScale = 1.0f;
-    }
-
-    public void OnCancel()
-    {
-        UIManager uiManager = UIManager.Instance;
-        if (uiManager == null)
-        {
+            Hints.Toast(Hints.NoCraftInCombat);
             return;
         }
-        if (uiManager._screenHistory.Peek().screenName == "Pause")
-        {
-            GameStateManager.Instance.ChangeState(new PlayState());
-        }
-        else
-        {
-            UIManager.Instance?.GoBack();   
-        }
+        if (GameFlow.Phase != GamePhase.Prep) return;
+        
+        OpenMenu(craftingScreen);
     }
-}
 
+    public void OpenMenu(string screenName) => machine?.ChangeState(new MenuState(screenName));
+    public void Resume() => machine?.ChangeState(new PlayState());
+    public void Back() => machine?.OnCancel();                   // тот же путь, что и у Esc
+}
 public class PlayState : IGameState
 {
+    public void Enter() { }
+    public void Update(float dt) { }
+    public void Exit() { }
+
+    public void OnCancel() => GameStateManager.Instance.OpenMenu("Pause");
+}
+
+public class MenuState : IGameState
+{
+    public string RootScreen { get; }
+
+    public MenuState(string rootScreen) { RootScreen = rootScreen; }
+
     public void Enter()
     {
-        
+        Time.timeScale = 0f;
+        InputMode.Block(this);                          // курсор виден, игровой ввод выключен
+        UIManager.Instance.OpenScreen(RootScreen, false);
     }
-    public void Update(float dt)
-    {
-        
-    }
+
+    public void Update(float dt) { }
 
     public void Exit()
     {
-        
+        UIManager.Instance?.ReturnToRoot();             // закрывает всё поверх HUD: Pause, Settings и т.д.
+        InputMode.Unblock(this);
+        Time.timeScale = 1f;
     }
-    
+
+    // Esc и кнопки «Назад»/«Закрыть»
     public void OnCancel()
     {
-        Debug.Log("OnCancel");
-        GameStateManager.Instance.ChangeState(new PauseState());
+        var ui = UIManager.Instance;
+        if (ui == null) return;
+
+        if (ui.CurrentScreenName == RootScreen)
+            GameStateManager.Instance.Resume();         // мы в самом окне паузы/крафта: возвращаемся в игру
+        else
+            ui.GoBack();                                // мы в Settings поверх паузы: назад в Pause
     }
 }

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: TestUpgrade1
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  displayName: Amulet_1
+  icon: {fileID: 73041325, guid: 2d70006881d0a204f9aab22bdcb6c29c, type: 3}
+  mods:
+  - stat: 2
+    op: 0
+    value: 5
+  cost:
+  - essence: {fileID: 11400000, guid: 87980563846c82041a507704196ab9d4, type: 2}
+    amount: 1
+  - essence: {fileID: 11400000, guid: a3947e83cbd5883439bab122eab528ff, type: 2}
+    amount: 2
+  addEffect: {fileID: 0}
