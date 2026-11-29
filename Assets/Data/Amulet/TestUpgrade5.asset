@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96ae3aa79b551274390969874ff2421c, type: 3}
   m_Name: TestUpgrade5
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
-  displayName: Amulet_5
-  describtion: Sm
+  displayName: "\u0410\u043C\u0443\u043B\u0435\u0442 \u0417\u0435\u043C\u043B\u0438"
+  describtion: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+    \u043E\u0431\u043B\u0430\u0441\u0442\u044C \u0430\u0442\u0430\u043A\u0438 "
   icon: {fileID: 2029445649, guid: de7408718e6f22b4ab8b7ccef30442bb, type: 3}
   mods:
   - stat: 3
