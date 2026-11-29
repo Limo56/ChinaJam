@@ -7,6 +7,7 @@ public class PlayerModeController : MonoBehaviour
     [SerializeField] CharacterController controller;
     [SerializeField] MonoBehaviour[] gameplayScripts;   // ввод, движение, подбор лута
     [SerializeField] Transform fieldSpot;               // где появляемся в Прокачке
+    [SerializeField] Transform combatSpot;
     //[SerializeField] GameObject prepCamera, combatCamera;
     //[SerializeField] ScreenFader fader;
 
@@ -24,7 +25,7 @@ public class PlayerModeController : MonoBehaviour
 
         yield return 1f; //fader.FadeOut();
 
-        Transform spot = prep ? fieldSpot : ObservationDeck.Instance.viewpoint;
+        Transform spot = prep ? fieldSpot : combatSpot;
         controller.enabled = false;                     // иначе CharacterController сбросит позицию
         player.SetPositionAndRotation(spot.position, spot.rotation);
         controller.enabled = true;
