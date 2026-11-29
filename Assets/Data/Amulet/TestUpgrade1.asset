@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: TestUpgrade1
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   displayName: Amulet_1
+  describtion: Sm
   icon: {fileID: 73041325, guid: 2d70006881d0a204f9aab22bdcb6c29c, type: 3}
   mods:
   - stat: 2
@@ -23,4 +24,6 @@ MonoBehaviour:
     amount: 1
   - essence: {fileID: 11400000, guid: a3947e83cbd5883439bab122eab528ff, type: 2}
     amount: 2
+  - essence: {fileID: 11400000, guid: d31a4c1c9ff5d324f9d561560f424d4d, type: 2}
+    amount: 0
   addEffect: {fileID: 0}

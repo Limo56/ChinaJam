@@ -10,7 +10,7 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private LayerMask interactMask = ~0;
 
     [Header("References")]
-    [SerializeField] private Inventory inventory = new Inventory();
+    [SerializeField] public Inventory inventory = new Inventory();
     [SerializeField] public List<UpgradeData> upgradeDatas;
     [SerializeField] public List<EssenceData> essenceDatas;
 
@@ -18,7 +18,7 @@ public class PlayerInteraction : MonoBehaviour
     private LootPickup currentTargetLoot;
     private Tower currentTargetTower;
     private TowerPoint currentTargetPoint;
-    private TestCrafting currentTargetTest;
+    //private TestCrafting currentTargetTest;
     private int currentSlot = 1;
     private string interactKey = "E";
 
@@ -91,7 +91,7 @@ public class PlayerInteraction : MonoBehaviour
         currentTargetLoot = null;
         currentTargetTower = null;
         currentTargetPoint = null;
-        currentTargetTest = null;
+        //currentTargetTest = null;
 
         Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
 
@@ -106,7 +106,7 @@ public class PlayerInteraction : MonoBehaviour
             currentTargetPoint = hit.collider.GetComponentInParent<TowerPoint>();
             if (currentTargetPoint != null) return;
 
-            currentTargetTest = hit.collider.GetComponent<TestCrafting>();
+            //currentTargetTest = hit.collider.GetComponent<TestCrafting>();
         }
     }
 
@@ -131,13 +131,13 @@ public class PlayerInteraction : MonoBehaviour
         }
         else if (currentTargetPoint != null)
         {
-            Hints.SetPrompt(interactKey, "поставить башню");      // подставь текст под своё действие
+            Hints.SetPrompt(interactKey, currentTargetPoint.HasTower ? "отозвать защитника" : "призвать защитника");
         }
-        else if (currentTargetTest != null)
-        {
-            var up = currentTargetTest.upgrade;
-            Hints.SetPrompt(interactKey, up != null ? $"создать «{up.displayName}»" : "создать");
-        }
+        // else if (currentTargetTest != null)
+        // {
+        //     var up = currentTargetTest.upgrade;
+        //     Hints.SetPrompt(interactKey, up != null ? $"создать «{up.displayName}»" : "создать");
+        // }
         else
         {
             Hints.ClearPrompt();
@@ -162,10 +162,10 @@ public class PlayerInteraction : MonoBehaviour
         {
             currentTargetPoint.Interact(inventory);
         }
-        if (currentTargetTest != null)
-        {
-            Craft(currentTargetTest.upgrade);
-        }
+        // if (currentTargetTest != null)
+        // {
+        //     Craft(currentTargetTest.upgrade);
+        // }
     }
 
     private void TryInstallOnTower()
