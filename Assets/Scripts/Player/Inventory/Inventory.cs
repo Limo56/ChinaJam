@@ -7,7 +7,7 @@ public class Inventory
 {
     [SerializeField] public Dictionary<EssenceData, int> essenceCounter = new Dictionary<EssenceData, int>();
     [SerializeField] public Dictionary<UpgradeData, int> upgradesCounter = new Dictionary<UpgradeData, int>();
-    
+    public event Action OnInventoryChanged;
     public void PickupEssence(EssenceData data)
     {
         if (data == null) return;
@@ -20,6 +20,8 @@ public class Inventory
 
         essenceCounter[data]++;
         Debug.Log($"Подобрано: {data.name}. Всего: {essenceCounter[data]}");
+
+        OnInventoryChanged?.Invoke();
     }
 
     public void GetUpgrade(UpgradeData data)
@@ -34,6 +36,8 @@ public class Inventory
 
         upgradesCounter[data]++;
         Debug.Log($"Получено: {data.name}. Всего: {upgradesCounter[data]}");
+
+        OnInventoryChanged?.Invoke();
     }
 
     public void ReturnUpgrades(List<UpgradeData> updates)
@@ -56,6 +60,8 @@ public class Inventory
 
         upgradesCounter[data]--;
         Debug.Log($"Потрачено: {data.name}. Всего: {upgradesCounter[data]}");
+
+        OnInventoryChanged?.Invoke();
     }
     public void SpendEssence(EssenceData data)
     {
@@ -69,6 +75,8 @@ public class Inventory
 
         essenceCounter[data]--;
         Debug.Log($"Потрачено: {data.name}. Всего: {essenceCounter[data]}");
+
+        OnInventoryChanged?.Invoke();
     }
 
     public bool TrySpendEssence(UpgradeData data)
@@ -77,6 +85,7 @@ public class Inventory
         {
             if (cost.amount > essenceCounter[cost.essence])
             {
+                Debug.Log("Нет деняк");
                 return false;
             }
         }
