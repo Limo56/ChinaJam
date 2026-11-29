@@ -5728,7 +5728,6 @@ MonoBehaviour:
   fadeTime: 0.25
   objectiveText: {fileID: 539387479}
   objectiveGroup: {fileID: 539387476}
-  objectiveBackground: {fileID: 0}
   gameFlow: {fileID: 1504433958}
 --- !u!1 &832575517
 GameObject:
@@ -6127,6 +6126,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 749144356}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1106956906
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1106956907}
+  m_Layer: 0
+  m_Name: CombatField
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1106956907
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1106956906}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -10.95, y: 5.454, z: -7.08}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1190059083
 GameObject:
@@ -8748,6 +8778,10 @@ PrefabInstance:
       propertyPath: fieldSpot
       value: 
       objectReference: {fileID: 641764291}
+    - target: {fileID: 2455676488635594011, guid: 093e8d1bffbe62343aa67c0c90d34738, type: 3}
+      propertyPath: combatSpot
+      value: 
+      objectReference: {fileID: 1106956907}
     - target: {fileID: 3208833622571110755, guid: 093e8d1bffbe62343aa67c0c90d34738, type: 3}
       propertyPath: m_Name
       value: Character
@@ -8828,6 +8862,7 @@ SceneRoots:
   - {fileID: 1994264593}
   - {fileID: 6238620204506346699}
   - {fileID: 641764291}
+  - {fileID: 1106956907}
   - {fileID: 829640307}
   - {fileID: 286749772878240149}
   - {fileID: 1030449838}
