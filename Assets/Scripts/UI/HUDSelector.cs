@@ -26,6 +26,29 @@ public class HUDSelector : MonoBehaviour
     [SerializeField] private List<UpgradeDisplay> upgradeDisplays;
 
     [SerializeField] private PlayerInteraction playerInteraction;
+    [SerializeField] private TextMeshProUGUI prepTimerText;
+
+    private int displayedPrepSeconds = -1;
+
+    private void Update()
+    {
+        if (prepTimerText == null) return;
+
+        if (GameFlow.Phase != GamePhase.Prep || GameFlow.HoldPrepTimer)
+        {
+            prepTimerText.gameObject.SetActive(false);
+            displayedPrepSeconds = -1;
+            return;
+        }
+
+        prepTimerText.gameObject.SetActive(true);
+
+        int secondsLeft = Mathf.CeilToInt(Mathf.Max(0f, GameFlow.PrepTimeLeft));
+        if (secondsLeft == displayedPrepSeconds) return;
+
+        displayedPrepSeconds = secondsLeft;
+        prepTimerText.text = $"До новой волны: {secondsLeft} сек.";
+    }
 
     private void OnEnable()
     {

@@ -104,7 +104,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a754ab5e9ca6b6043ac4e5dc9b47ae77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldSprite
-  height: 1
+  height: 0.5
   tint: {r: 1, g: 1, b: 1, a: 1}
   sortingOrder: 0
   yawOnly: 0

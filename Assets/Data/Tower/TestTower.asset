@@ -17,7 +17,19 @@ MonoBehaviour:
   damage: 10
   targeting: 0
   attack: {fileID: 11400000, guid: 87e2d4b7e7536ec42bcbf8fab8973834, type: 2}
+  towerPrefab: {fileID: 8678608618377275966, guid: 11fe3e2acaa2c2e4cbc8ead50e94b617, type: 3}
   onHitEffects: []
   boostedEssence: {fileID: 11400000, guid: 87980563846c82041a507704196ab9d4, type: 2}
   lootChanceMultiplier: 5
   upgradeSlots: 5
+  displayName: 
+  describtion: 
+  icon: {fileID: 0}
+  buildCost:
+  - essence: {fileID: 11400000, guid: 87980563846c82041a507704196ab9d4, type: 2}
+    amount: 1
+  - essence: {fileID: 11400000, guid: a3947e83cbd5883439bab122eab528ff, type: 2}
+    amount: 2
+  - essence: {fileID: 11400000, guid: d31a4c1c9ff5d324f9d561560f424d4d, type: 2}
+    amount: 3
+  shotSound: {fileID: 11400000, guid: 33839ea52b56a4647ba228f255f6cbc8, type: 2}

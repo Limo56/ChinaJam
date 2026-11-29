@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -18,6 +17,16 @@ public class InputModeController : MonoBehaviour
     }
 
     void OnDisable() => InputMode.Changed -= Apply;
+
+    void LateUpdate()
+    {
+        if (!Application.isFocused) return;
+
+        bool ui = InputMode.IsUI;
+        var expectedLockState = ui ? CursorLockMode.None : CursorLockMode.Locked;
+        if (Cursor.lockState != expectedLockState || Cursor.visible != ui)
+            ApplyCursor(ui);
+    }
 
     // при возврате в окно игры Unity мог сбросить блокировку курсора
     void OnApplicationFocus(bool focus)
@@ -45,15 +54,6 @@ public class InputModeController : MonoBehaviour
 
         foreach (var b in disableInUI)
             if (b != null) b.enabled = !ui;
-
-        if (isActiveAndEnabled) StartCoroutine(ReapplyNextFrame());
-    }
-
-    // в редакторе Esc снимает блокировку курсора сам, поэтому повторяем на следующем кадре
-    IEnumerator ReapplyNextFrame()
-    {
-        yield return null;
-        ApplyCursor(InputMode.IsUI);
     }
 
     static void ApplyCursor(bool ui)

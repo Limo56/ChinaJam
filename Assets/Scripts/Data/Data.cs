@@ -1,15 +1,23 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "TD/Tower")]
 public class TowerData : ScriptableObject
 {
+    [Serializable]
+    public struct EssenceCost
+    {
+        public EssenceData essence;
+        public int amount;
+    }
+
     public float range = 6f;
     public float fireRate = 1f;          // выстрелов в секунду
     public float damage = 10f;
     public TargetingMode targeting = TargetingMode.First;
     public AttackBehavior attack;        // Single / Splash / Chain
+    [Header("Префаб башни")]
+    public Tower towerPrefab;
     public StatusEffectData[] onHitEffects;
     [Header("Лут")]
     public EssenceData boostedEssence;                 // чей шанс повышает; пусто = никакой
@@ -19,6 +27,10 @@ public class TowerData : ScriptableObject
     public string displayName;
     public string describtion;
     public Sprite icon;
+    [Header("Стоимость постройки")]
+    public EssenceCost[] buildCost;
+    [Header("Звук")]
+    public SoundData shotSound;       // у каждой башни свой
 }
 
 public enum StatusType { Burn, Freeze, Stun }
@@ -31,26 +43,6 @@ public class StatusEffectData : ScriptableObject
     public float tickInterval = 0.5f;    // для горения
     public float damagePerTick = 3f;
     [Range(0f, 1f)] public float speedMultiplier = 1f; // заморозка: 0.5, стан: 0
-}
-
-[CreateAssetMenu(menuName = "TD/Wave")]
-public class WaveData : ScriptableObject
-{
-    [System.Serializable] public struct Group { 
-        public EnemyData enemy; 
-        public int count; 
-        public float intervalMin;
-        public float intervalMax;
-    }
-    public Group[] groups;
-}
-
-[CreateAssetMenu(menuName = "TD/Essence")]
-public class EssenceData : ScriptableObject
-{
-    public string displayName = "Essence";
-    public Color color = Color.white;
-    public LootPickup pickupPrefab;      // можно один префаб на все виды: цвет красится из color
 }
 
 public enum StatType { Damage, FireRate, Range, Area, ChainJumps, LootChance }

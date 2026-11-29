@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98948b9055cb27443bd4187ea75f4e48, type: 3}
+  m_Name: DefaultButton
+  m_EditorClassIdentifier: Assembly-CSharp::SoundData
+  clips:
+  - {fileID: 8300000, guid: 3c50dfe312c8ae24c8245cad988c87e1, type: 3}
+  volume: 1
+  pitchRange: {x: 0.95, y: 1.05}
+  spatialBlend: 1
+  minDistance: 3
+  maxDistance: 40
+  cooldown: 0.03
+  maxVoices: 4

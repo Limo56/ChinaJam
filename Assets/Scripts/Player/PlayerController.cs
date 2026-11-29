@@ -95,6 +95,8 @@ public class FirstPersonController : MonoBehaviour
 
     private void OnJump(InputAction.CallbackContext context)
     {
+        if (GameFlow.Phase == GamePhase.Combat) return;
+
         if (controller.isGrounded)
         {
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);

@@ -18,6 +18,25 @@ public class HintUI : MonoBehaviour
     [SerializeField] float toastDuration = 2.5f;
     [SerializeField] float fadeTime = 0.25f;
 
+    [Header("Текущая цель")]
+    [SerializeField] TMP_Text objectiveText;
+    [SerializeField] CanvasGroup objectiveGroup;
+
+    [Header("Уровень")]
+    [SerializeField] GameFlow gameFlow;
+
+    public void SetObjective(string text)
+    {
+        bool show = gameFlow != null && gameFlow.IsTutorial() && !string.IsNullOrEmpty(text);
+        if (show)
+        {
+            objectiveText.text = text;
+            objectiveText.color = Color.black;
+        }
+        objectiveGroup.alpha = show ? 1f : 0f;
+        objectiveGroup.gameObject.SetActive(show);
+    }
+
     string lastKey, lastAction;
     bool lastAvailable;
     Coroutine toastRoutine;
@@ -27,6 +46,8 @@ public class HintUI : MonoBehaviour
         Instance = this;
         promptGroup.alpha = 0f;
         toastGroup.alpha = 0f;
+        objectiveGroup.alpha = 0f;
+        objectiveGroup.gameObject.SetActive(false);
     }
 
     void OnDestroy()
@@ -91,4 +112,6 @@ public static class Hints
         => HintUI.Instance?.SetPrompt(key, action, available);
 
     public static void ClearPrompt() => HintUI.Instance?.SetPrompt(null, null, true);
+    public static void SetObjective(string text) => HintUI.Instance?.SetObjective(text);
+    public static void ClearObjective() => HintUI.Instance?.SetObjective(null);
 }

@@ -10,6 +10,11 @@ public static class EnemyRegistry
     public static void Add(Enemy e) => active.Add(e);
     public static void Remove(Enemy e) => active.Remove(e);
     public static List<Enemy> Snapshot() { snapshot.Clear(); snapshot.AddRange(active); return snapshot; }
+    public static void Clear()
+{
+    active.Clear();
+    snapshot.Clear();
+}
 }
 
 public class WaveSpawner : MonoBehaviour
