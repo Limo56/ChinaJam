@@ -38,11 +38,23 @@ public class PlayerInteraction : MonoBehaviour
 
         foreach (UpgradeData up in upgradeDatas)
         {
+            if (up == null)
+            {
+                Debug.LogError($"Missing UpgradeData reference in {nameof(upgradeDatas)} on {name}.", this);
+                continue;
+            }
+
             inventory.upgradesCounter[up] = 0;
         }
 
         foreach (EssenceData es in essenceDatas)
         {
+            if (es == null)
+            {
+                Debug.LogError($"Missing EssenceData reference in {nameof(essenceDatas)} on {name}.", this);
+                continue;
+            }
+
             inventory.essenceCounter[es] = 5;
         }
     }

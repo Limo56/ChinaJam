@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public static class SceneFlow
 {
     public const string MainMenuScene = "MainMenuScene";
-    public const string GameScene = "SampleScene";
+    public const string GameScene = "GameScene";
 
     static LevelData selectedLevel;
     public static bool IsTutorialRun { get; private set; }

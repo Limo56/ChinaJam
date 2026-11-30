@@ -5057,7 +5057,7 @@ MonoBehaviour:
   - data: {fileID: 11400000, guid: 00adaa8058847404e8da34219eab2fb2, type: 2}
     countText: {fileID: 3049316957598992473}
     image: {fileID: 2212403375824607582}
-  - data: {fileID: 11400000, guid: 5fa0d194d3aa9d8438609fbc59cb7ee4, type: 2}
+  - data: {fileID: 11400000, guid: ccbb6440499abba4cb5082728c4f302f, type: 2}
     countText: {fileID: 7527565651748652507}
     image: {fileID: 8073368689989167401}
   - data: {fileID: 11400000, guid: bbb4ff2d6b09ac045af43e07f6b68e08, type: 2}

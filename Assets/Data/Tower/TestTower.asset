@@ -20,11 +20,12 @@ MonoBehaviour:
   towerPrefab: {fileID: 8678608618377275966, guid: 11fe3e2acaa2c2e4cbc8ead50e94b617, type: 3}
   onHitEffects: []
   boostedEssence: {fileID: 11400000, guid: 87980563846c82041a507704196ab9d4, type: 2}
-  lootChanceMultiplier: 5
-  upgradeSlots: 5
-  displayName: 
-  describtion: 
-  icon: {fileID: 0}
+  lootChanceMultiplier: 1.5
+  upgradeSlots: 3
+  displayName: "\u0424\u043B\u0435\u0439\u0442\u0430"
+  describtion: "\u0422\u043E\u0447\u043D\u044B\u0435 \u0431\u044B\u0441\u0442\u0440\u044B\u0435
+    \u0430\u0442\u0430\u043A\u0438"
+  icon: {fileID: -285119012, guid: bf58f409f7784674ab4f95f58605261c, type: 3}
   buildCost:
   - essence: {fileID: 11400000, guid: 87980563846c82041a507704196ab9d4, type: 2}
     amount: 1
