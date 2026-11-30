@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bee3cf03d25c7214aa9ec0c998f59434, type: 3}
   m_Name: CoolEnemy1
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  prefab: {fileID: 0}
+  prefab: {fileID: 6718447544274969653, guid: 8e834a296260214449e4bf93321a8878, type: 3}
   maxHp: 20
   speed: 4
   deckDamage: 10
   attackInterval: 3
   loot: {fileID: 11400000, guid: 270b732d97c912044b8b215b6b5570ed, type: 2}
-  deathSound: {fileID: 0}
+  deathSound: {fileID: 11400000, guid: c953da9101ac2db4da49462ce7fc04dc, type: 2}

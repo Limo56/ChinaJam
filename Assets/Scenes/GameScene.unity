@@ -39750,6 +39750,10 @@ PrefabInstance:
       propertyPath: m_AnchorMin.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4795438403773848990, guid: fc8e1a845bd4fe44b8e28c70533d8276, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4816854715714323778, guid: fc8e1a845bd4fe44b8e28c70533d8276, type: 3}
       propertyPath: m_AnchorMax.x
       value: 1
@@ -71629,8 +71633,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24fb85ba50dad674d94c31214af03b33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIActions
-  mainLevel: {fileID: 0}
-  tutorialLevel: {fileID: 0}
+  mainLevel: {fileID: 11400000, guid: 5931882d2cab6434ab808d9f65dd884c, type: 2}
+  tutorialLevel: {fileID: 11400000, guid: 57264e38dbf64e249943c8fe7a91a652, type: 2}
 --- !u!114 &2082169289
 MonoBehaviour:
   m_ObjectHideFlags: 0

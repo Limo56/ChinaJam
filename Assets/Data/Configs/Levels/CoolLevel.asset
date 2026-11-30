@@ -30,7 +30,7 @@ MonoBehaviour:
       - spawnerID: spawner_4
         wave: {fileID: 11400000, guid: f942b0c74ec43cb4b916fb6539d22630, type: 2}
       delayAfter: 0
-    prepTime: 0
+    prepTime: 40
   - waves:
     - spawners:
       - spawnerID: spawner_1
@@ -48,7 +48,7 @@ MonoBehaviour:
       - spawnerID: spawner_4
         wave: {fileID: 11400000, guid: 9975b13fe33108c40a6bcd5285b1575b, type: 2}
       delayAfter: 0
-    prepTime: 0
+    prepTime: 50
   - waves:
     - spawners:
       - spawnerID: spawner_1
@@ -66,5 +66,5 @@ MonoBehaviour:
       - spawnerID: spawner_4
         wave: {fileID: 11400000, guid: 7e51225f16a204448851ceb6529312ce, type: 2}
       delayAfter: 0
-    prepTime: 0
+    prepTime: 70
   transitionTime: 1

@@ -9,6 +9,7 @@ public struct DamageInfo
     public StatusEffectData[] effects;
 }
 
+[RequireComponent(typeof(Health), typeof(PathFollower))]
 public class Enemy : MonoBehaviour
 {
     public EnemyData data;

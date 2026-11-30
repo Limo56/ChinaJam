@@ -83,5 +83,62 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 497abc90b43f8294b960e3c43bc239e8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1983982873000247626}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 497abc90b43f8294b960e3c43bc239e8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1983982873000247627}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 497abc90b43f8294b960e3c43bc239e8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1983982873000247628}
   m_SourcePrefab: {fileID: 100100000, guid: 497abc90b43f8294b960e3c43bc239e8, type: 3}
+--- !u!1 &8918134400845915583 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 497abc90b43f8294b960e3c43bc239e8, type: 3}
+  m_PrefabInstance: {fileID: 8575691713150032110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-1983982873000247626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8918134400845915583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23e0d36c712dcf64799a49de71aa3c4f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  data: {fileID: 0}
+  aimPoint: {fileID: 0}
+--- !u!114 &1983982873000247627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8918134400845915583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a7a6d3e29ed64b4191a6e241eacba50, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  Current: 0
+--- !u!114 &1983982873000247628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8918134400845915583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bffb9fb945c338c4ba614ce3aceda11a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PathFollower
+  laneSpread: 1
+  wobbleAmplitude: 0.3
+  wobbleFrequency: 0.15
+  turnSmoothing: 10
