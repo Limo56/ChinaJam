@@ -232,7 +232,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tower
   currentDamage: 0
-  data: {fileID: 11400000, guid: a37910160b449f541b595f9680bf4353, type: 2}
+  data: {fileID: 11400000, guid: 1e0558201e027eb41a649a7c8e45ec97, type: 2}
   firePoint: {fileID: 7694005354398168603}
   installed: []
   iconPrefab: {fileID: 824825722250944193, guid: 26801816130813b40a4ad8beb5ea0fde, type: 3}
@@ -268,8 +268,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 6929640416942634119}
   m_Father: {fileID: 8011521596255686146}
