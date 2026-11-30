@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f50b0bee46f4ad88f212d00c4e6ebbb, type: 3}
+  m_Name: CoolWave3
+  m_EditorClassIdentifier: Assembly-CSharp::WaveData
+  groups:
+  - enemy: {fileID: 11400000, guid: 8e65672a2d39f1f4e8a80280e7f533bf, type: 2}
+    count: 2
+    intervalMin: 0
+    intervalMax: 5
+  - enemy: {fileID: 11400000, guid: 13d5668dc50889740a282ed74eaf65b5, type: 2}
+    count: 4
+    intervalMin: 0
+    intervalMax: 3

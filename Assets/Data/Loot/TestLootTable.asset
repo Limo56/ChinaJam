@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LootTable
   entries:
   - essence: {fileID: 11400000, guid: 87980563846c82041a507704196ab9d4, type: 2}
-    chance: 0.75
+    chance: 0.3
     min: 1
     max: 2
   - essence: {fileID: 11400000, guid: a3947e83cbd5883439bab122eab528ff, type: 2}
-    chance: 0.75
+    chance: 0.3
     min: 1
     max: 2
   - essence: {fileID: 11400000, guid: d31a4c1c9ff5d324f9d561560f424d4d, type: 2}
-    chance: 0.75
+    chance: 0.3
     min: 1
     max: 2

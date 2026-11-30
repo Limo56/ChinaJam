@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09f4b152115a4ab6b79dc7a21ed039f1, type: 3}
+  m_Name: CoolLevel
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  rounds:
+  - waves:
+    - spawners:
+      - spawnerID: spawner_1
+        wave: {fileID: 11400000, guid: 8c60c119f146d8f42a07f38750cb8432, type: 2}
+      delayAfter: 0
+    - spawners:
+      - spawnerID: spawner_2
+        wave: {fileID: 11400000, guid: db23f4e620918c54a98cc914d4da6068, type: 2}
+      delayAfter: 0
+    - spawners:
+      - spawnerID: spawner_3
+        wave: {fileID: 11400000, guid: 6c87996d4f68c974aa02573c308d4fa0, type: 2}
+      delayAfter: 0
+    - spawners:
+      - spawnerID: spawner_4
+        wave: {fileID: 11400000, guid: f942b0c74ec43cb4b916fb6539d22630, type: 2}
+      delayAfter: 0
+    prepTime: 0
+  - waves:
+    - spawners:
+      - spawnerID: spawner_1
+        wave: {fileID: 11400000, guid: 34f44286e358b534e9fba6716bdbf38b, type: 2}
+      delayAfter: 0
+    - spawners:
+      - spawnerID: spawner_2
+        wave: {fileID: 11400000, guid: bcbd227ba89d9ad488ad5b376341a15e, type: 2}
+      delayAfter: 0
+    - spawners:
+      - spawnerID: spawner_3
+        wave: {fileID: 11400000, guid: 4d064c43a96841142863d5894d38b567, type: 2}
+      delayAfter: 0
+    - spawners:
+      - spawnerID: spawner_4
+        wave: {fileID: 11400000, guid: 9975b13fe33108c40a6bcd5285b1575b, type: 2}
+      delayAfter: 0
+    prepTime: 0
+  - waves:
+    - spawners:
+      - spawnerID: spawner_1
+        wave: {fileID: 11400000, guid: e265bd3b03b864e4f8d03c11d54dcf85, type: 2}
+      delayAfter: 0
+    - spawners:
+      - spawnerID: spawner_2
+        wave: {fileID: 11400000, guid: dedce225b0637134f9fde54602051f67, type: 2}
+      delayAfter: 0
+    - spawners:
+      - spawnerID: spawner_3
+        wave: {fileID: 11400000, guid: b1e9dd2f5ab466d4faf4566c8754402f, type: 2}
+      delayAfter: 0
+    - spawners:
+      - spawnerID: spawner_4
+        wave: {fileID: 11400000, guid: 7e51225f16a204448851ceb6529312ce, type: 2}
+      delayAfter: 0
+    prepTime: 0
+  transitionTime: 1
