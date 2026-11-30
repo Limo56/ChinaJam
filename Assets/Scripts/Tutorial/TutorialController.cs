@@ -36,6 +36,9 @@ public class TutorialController : MonoBehaviour
     readonly Dictionary<StepGoal, float> progress = new();
     int index;
     Vector3 lastPos;
+    FirstPersonController movementController;
+    float lastMovementDistance;
+    bool startLootSpawned;
     bool running;
 
     void Awake()
@@ -71,6 +74,10 @@ public class TutorialController : MonoBehaviour
             return;
         }
 
+        movementController = player.GetComponent<FirstPersonController>();
+        if (movementController != null)
+            lastMovementDistance = movementController.TotalHorizontalDistanceMoved;
+
         foreach (StepGoal g in Enum.GetValues(typeof(StepGoal))) progress[g] = 0f;
 
         TutorialStep pickupStep = Array.Find(steps, step => step.goal == StepGoal.PickupEssence);
@@ -81,15 +88,6 @@ public class TutorialController : MonoBehaviour
             GameFlow.HoldPrepTimer = false;
             return;
         }
-
-        if (!SpawnStartLoot(out int pickupCount))
-        {
-            running = false;
-            GameFlow.HoldPrepTimer = false;
-            return;
-        }
-
-        pickupStep.amount = pickupCount;
 
         lastPos = player.position;
 
@@ -106,9 +104,19 @@ public class TutorialController : MonoBehaviour
         if (!running) return;
 
         // метры по земле, без прыжков
-        Vector3 d = player.position - lastPos;
-        d.y = 0f;
-        progress[StepGoal.Move] += d.magnitude;
+        if (movementController != null)
+        {
+            float currentDistance = movementController.TotalHorizontalDistanceMoved;
+            progress[StepGoal.Move] += currentDistance - lastMovementDistance;
+            lastMovementDistance = currentDistance;
+        }
+        else
+        {
+            Vector3 d = player.position - lastPos;
+            d.y = 0f;
+            progress[StepGoal.Move] += d.magnitude;
+        }
+
         lastPos = player.position;
 
         Evaluate();
@@ -136,6 +144,23 @@ public class TutorialController : MonoBehaviour
     void ShowStep()
     {
         var step = steps[index];
+
+        if (step.goal == StepGoal.PickupEssence && !startLootSpawned)
+        {
+            if (!SpawnStartLoot(out int pickupCount))
+            {
+                running = false;
+                GameFlow.HoldPrepTimer = false;
+                Unsubscribe();
+                Hints.ClearObjective();
+                if (marker != null) marker.Hide();
+                return;
+            }
+
+            step.amount = pickupCount;
+            startLootSpawned = true;
+        }
+
         Hints.SetObjective($"Обучение {index + 1}/{steps.Length}\n{step.message}");
 
         if (marker != null)
@@ -238,7 +263,13 @@ public class TutorialController : MonoBehaviour
             }
         }
 
-        return spawnedCount > 0;
+        if (spawnedCount == 0)
+        {
+            Debug.LogError("В обучении не задана стоимость для стартовой эссенции.", this);
+            return false;
+        }
+
+        return true;
     }
 
     bool AddRequiredEssence(Dictionary<EssenceData, int> requiredEssence, EssenceData essence, int amount)

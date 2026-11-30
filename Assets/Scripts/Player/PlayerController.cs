@@ -24,6 +24,8 @@ public class FirstPersonController : MonoBehaviour
     private Vector2 currentLookInput;
     private Vector2 lookInputVelocity;
 
+    public float TotalHorizontalDistanceMoved { get; private set; }
+
     private void Awake()
     {
         inputActions = new PlayerInputActions();
@@ -87,7 +89,11 @@ public class FirstPersonController : MonoBehaviour
 
         Vector2 moveInput = inputActions.Player.Move.ReadValue<Vector2>();
         Vector3 move = transform.right * moveInput.x + transform.forward * moveInput.y;
+        Vector3 positionBeforeMove = transform.position;
         controller.Move(move * (moveSpeed * Time.deltaTime));
+        Vector3 horizontalMovement = transform.position - positionBeforeMove;
+        horizontalMovement.y = 0f;
+        TotalHorizontalDistanceMoved += horizontalMovement.magnitude;
 
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);

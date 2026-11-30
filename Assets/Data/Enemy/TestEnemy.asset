@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bee3cf03d25c7214aa9ec0c998f59434, type: 3}
   m_Name: TestEnemy
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  prefab: {fileID: 6870219638621337425, guid: 29f2638b28fadc54b829261e4a755404, type: 3}
+  prefab: {fileID: 6718447544274969653, guid: 8e834a296260214449e4bf93321a8878, type: 3}
   maxHp: 40
   speed: 4
   deckDamage: 10

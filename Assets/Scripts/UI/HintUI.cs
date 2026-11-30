@@ -28,13 +28,14 @@ public class HintUI : MonoBehaviour
     public void SetObjective(string text)
     {
         bool show = gameFlow != null && gameFlow.IsTutorial() && !string.IsNullOrEmpty(text);
+        objectiveGroup.alpha = show ? 1f : 0f;
+        objectiveGroup.gameObject.SetActive(show);
+
         if (show)
         {
             objectiveText.text = text;
             objectiveText.color = Color.black;
         }
-        objectiveGroup.alpha = show ? 1f : 0f;
-        objectiveGroup.gameObject.SetActive(show);
     }
 
     string lastKey, lastAction;
